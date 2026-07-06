@@ -2,17 +2,17 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    settings = {
+    matchBlocks = {
       "*" = {
-        ForwardAgent = true;
-        SetEnv.TERM = "xterm-256color";
-        User = "${vars.sshuser}";
+        forwardAgent = true;
+        setEnv.TERM = "xterm-256color";
+        user = "${vars.sshuser}";
       };
       "gitlab.com github.com" = {
-        User = "git";
+        user = "git";
       };
       "test-amd64-vm dev-amd64-vm [127.0.0.1]:2222" = {
-        UserKnownHostsFile = "/dev/null";
+        userKnownHostsFile = "/dev/null";
       };
     };
   };
