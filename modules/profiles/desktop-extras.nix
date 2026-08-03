@@ -15,7 +15,6 @@
       gedit
       gimp3-with-plugins
       handbrake
-      hexchat
       hunspell
       hunspellDicts.de_DE
       hunspellDicts.en_US
@@ -31,7 +30,7 @@
       scribus
       stellarium
       tenacity
-      texlive.combined.scheme-small
+      texliveSmall
       timg
       tor-browser
       transmission_4-gtk
