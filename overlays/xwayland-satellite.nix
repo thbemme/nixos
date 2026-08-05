@@ -6,7 +6,7 @@ final: prev: {
         owner = "Supreeeme";
         repo = "xwayland-satellite";
         rev = "master";
-        sha256 = "sha256-28696iIw8uE0ZUyFTtzhEM8xMh85clCYypMxkvUi+sc=";
+        sha256 = "sha256-Mb7jpqnrcYCfNSItIkkHpuR3YxWFxPuIBfcwNKlRB…";
       };
 
       # overrideAttrs works on the mkDerivation, so we cannot override cargoHash.

@@ -49,16 +49,23 @@
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    nix-on-droid = {
-      url = "github:nix-community/nix-on-droid";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
+nixpkgs-droid.url = "github:NixOS/nixpkgs/88d3861";
+home-manager-droid = {
+  url = "github:nix-community/home-manager/c909892";
+  inputs.nixpkgs.follows = "nixpkgs-droid";
+};
+nix-on-droid = {
+  url = "github:nix-community/nix-on-droid/release-24.05";
+  inputs = {
+    nixpkgs.follows = "nixpkgs-droid";
+    home-manager.follows = "home-manager-droid";
+  };
+};
   };
 
   outputs = {
     nixpkgs,
+    nixpkgs-droid,
     nixpkgs-unstable,
     home-manager,
     ...
@@ -141,7 +148,7 @@
 
     nixOnDroidConfigurations = {
       default = inputs.nix-on-droid.lib.nixOnDroidConfiguration {
-        pkgs = import nixpkgs {system = "aarch64-linux";};
+        pkgs = import nixpkgs-droid {system = "aarch64-linux";};
         modules = [./hosts/mikrobi/configuration.nix];
         extraSpecialArgs = {vars = variables.home;};
       };
