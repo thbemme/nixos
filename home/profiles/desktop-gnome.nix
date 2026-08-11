@@ -23,6 +23,8 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
       weather-or-not
     ];
 
+    gnomeExtensionUuids = map (x: x.extensionUuid) gnomeExtensionsList;
+
     # Favorite apps and extension UUIDs kept as separate lists for maintainability
     favoriteApps = [
       "librewolf.desktop"
@@ -35,21 +37,6 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
       "steam.desktop"
       "Path of Exile.desktop"
       "Path of Exile 2.desktop"
-    ];
-
-    enabledExtensions = with pkgs.gnomeExtensions; [
-      appindicator.extensionUuid
-      blur-my-shell.extensionUuid
-      dash-to-dock.extensionUuid
-      gamemode-shell-extension.extensionUuid
-      just-perfection.extensionUuid
-      nothing-to-say.extensionUuid
-      paperwm.extensionUuid
-      user-avatar-in-quick-settings.extensionUuid
-      rounded-corners.extensionUuid
-      user-themes.extensionUuid
-      vitals.extensionUuid
-      weather-or-not.extensionUuid
     ];
   in {
     # Install the GNOME Shell extensions (package wrappers provided by Nixpkgs)
@@ -84,7 +71,7 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
       "org/gnome/shell" = {
         disable-user-extensions = false;
         favorite-apps = favoriteApps;
-        enabled-extensions = enabledExtensions;
+        enabled-extensions = gnomeExtensionUuids;
       };
 
       # Interface settings: themes, icons, cursor, clock, animations
@@ -181,9 +168,12 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
         show-trash = false;
       };
 
-      # "org/gnome/shell/extensions/freon" = {
-      #   hot-sensors = ["__max__"];
-      # };
+      "org/gnome/shell/extensions/paperwm" = {
+        window-gap = 2;
+        horizontal-margin = 0;
+        vertical-margin = 0;
+        vertical-margin-bottom = 0;
+      };
 
       "org/gnome/shell/extensions/vitals" = {
         alphabetize = true;
