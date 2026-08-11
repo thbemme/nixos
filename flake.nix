@@ -3,7 +3,7 @@
   description = "NixOS config flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05-small";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     nixos-hardware.url = "github:NixOS/nixos-hardware";
@@ -18,10 +18,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix"; #/release-26.05";
 
     niri = {
-      url = "github:sodiboo/niri-flake";
+      url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -120,6 +120,7 @@
       nixos = nixosConfig {configPath = ./hosts/wsl/configuration.nix;};
       nixos-template = nixosConfig {configPath = ./hosts/nixos-template/configuration.nix;};
       puff = nixosConfig {configPath = ./hosts/puff/configuration.nix;};
+      puffed = nixosConfig {configPath = ./hosts/puffed/configuration.nix;};
       DEN02263 = nixosConfig {configPath = ./hosts/DEN02263/configuration.nix;};
       puffy = nixosConfig {
         configPath = ./hosts/puffy/configuration.nix;

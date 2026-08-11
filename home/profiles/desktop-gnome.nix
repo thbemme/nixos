@@ -15,6 +15,7 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
       just-perfection
       gamemode-shell-extension
       nothing-to-say
+      paperwm
       rounded-corners
       user-avatar-in-quick-settings
       user-themes
@@ -36,18 +37,19 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
       "Path of Exile 2.desktop"
     ];
 
-    enabledExtensions = [
-      "appindicatorsupport@rgcjonas.gmail.com"
-      "blur-my-shell@aunetx"
-      "dash-to-dock@micxgx.gmail.com"
-      "gamemodeshellextension@trsnaqe.com"
-      "just-perfection-desktop@just-perfection"
-      "nothing-to-say@extensions.gnome.wouter.bolsterl.ee"
-      "quick-settings-avatar@d-go"
-      "Rounded_Corners@lennart-k"
-      "user-theme@gnome-shell-extensions.gcampax.github.com"
-      "Vitals@CoreCoding.com"
-      "weatherornot@somepaulo.github.io"
+    enabledExtensions = with pkgs.gnomeExtensions; [
+      appindicator.extensionUuid
+      blur-my-shell.extensionUuid
+      dash-to-dock.extensionUuid
+      gamemode-shell-extension.extensionUuid
+      just-perfection.extensionUuid
+      nothing-to-say.extensionUuid
+      paperwm.extensionUuid
+      user-avatar-in-quick-settings.extensionUuid
+      rounded-corners.extensionUuid
+      user-themes.extensionUuid
+      vitals.extensionUuid
+      weather-or-not.extensionUuid
     ];
   in {
     # Install the GNOME Shell extensions (package wrappers provided by Nixpkgs)
