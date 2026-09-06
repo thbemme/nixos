@@ -66,7 +66,7 @@
         {command = ["ghostty" "-e" "rmpc"];}
         {command = ["ghostty" "-e" "btop"];}
         {command = ["librewolf"];}
-        {command = ["zeditor"];}
+        {command = ["codium"];}
       ];
 
       binds = with config.lib.niri.actions; {
@@ -74,21 +74,17 @@
         "Mod+b".action = spawn "librewolf";
         "Mod+Shift+b".action = spawn "tor-browser";
         "Mod+n".action = spawn "nautilus";
-        "Mod+Shift+n".action = spawn "ghostty" "-e" "yazi";
-        "Mod+v".action = spawn "dms" "ipc" "notepad" "toggle";
-        "Mod+Shift+v".action = spawn "ghostty" "-e" "nvim";
         "Menu".action = spawn "dms" "ipc" "launcher" "toggle";
-        "Mod+Space".action = spawn "dms" "ipc" "launcher" "toggle";
         #"Mod".release = toggle-overview; # https://github.com/niri-wm/niri/pull/2456
         "Mod+Alt+l".action = spawn "loginctl" "lock-session";
         "Mod+c".action = spawn "dcal" "toggle";
 
         "Mod+WheelScrollDown".action = focus-column-right;
         "Mod+WheelScrollUp".action = focus-column-left;
-        "Mod+Shift+WheelScrollDown".action = move-column-right;
-        "Mod+Shift+WheelScrollUp".action = move-column-left;
-        "Mod+Ctrl+WheelScrollDown".action = focus-workspace-down;
-        "Mod+Ctrl+WheelScrollUp".action = focus-workspace-up;
+        "Mod+Ctrl+WheelScrollDown".action = move-column-right;
+        "Mod+Ctrl+WheelScrollUp".action = move-column-left;
+        "Mod+Shift+WheelScrollDown".action = focus-workspace-down;
+        "Mod+Shift+WheelScrollUp".action = focus-workspace-up;
 
         "Mod+Minus".action = switch-preset-window-width;
         "Mod+Shift+Minus".action = switch-preset-window-height;
@@ -119,8 +115,6 @@
         "Mod+Shift+Ctrl+Right".action = move-column-to-monitor-right;
         "Mod+Shift+Ctrl+Up".action = move-column-to-workspace-up;
         "Mod+Shift+Ctrl+Down".action = move-column-to-workspace-down;
-
-        "Mod+Shift+Tab".action = move-workspace-to-monitor-next;
 
         "Mod+Tab".action = toggle-overview;
         "Mod+Home".action = focus-column-first;
@@ -185,10 +179,6 @@
           action = spawn "brightnessctl" "--class=backlight" "set" "10%-";
           allow-when-locked = true;
         };
-        "Mod+s".action = set-dynamic-cast-window;
-        "Mod+Ctrl+s".action = set-dynamic-cast-monitor;
-        "Mod+Ctrl+Shift+s".action = clear-dynamic-cast-target;
-
         "Print".action.screenshot = {};
         "Mod+Print".action.screenshot-screen = {};
         "Shift+Print".action.screenshot-window = {};
@@ -203,13 +193,6 @@
         "5".name = "office";
       };
 
-      blur = {
-        passes = 2;
-        offset = 5;
-        noise = 0.015;
-        saturation = 1.25;
-      };
-
       window-rules = [
         {
           geometry-corner-radius = let
@@ -220,66 +203,19 @@
             top-left = radius;
             top-right = radius;
           };
-          opacity = config.stylix.opacity.terminal;
-          background-effect.blur = true;
           clip-to-geometry = true;
-          draw-border-with-background = false;
-        }
-        {
-          matches = [{is-window-cast-target = true;}];
-          focus-ring = {
-            enable = true;
-            width = 2;
-            active.color = config.lib.stylix.colors.withHashtag.base08;
-            inactive.color = config.lib.stylix.colors.withHashtag.base0A;
-          };
         }
         {
           matches = [{app-id = "com.mitchellh.ghostty";}];
+          draw-border-with-background = false;
+          opacity = 0.95;
           open-on-workspace = "main";
-        }
-        {
-          matches = [
-            {app-id = "\.exe$";}
-            {app-id = "^gimp";}
-            {app-id = "^libreoffice-";}
-            {app-id = "^librewolf$";}
-            {app-id = "^org.gnome.Boxes$";}
-            {app-id = "^rusty-path-of-building-";}
-            {app-id = "^krita$";}
-            {app-id = "^lyx$";}
-            {app-id = "^org.gnome.SimpleScan$";}
-            {app-id = "^scribus$";}
-          ];
-          open-maximized = true;
-          opacity = 1.0;
-        }
-        {
-          matches = [{app-id = "^.virt-manager-wrapped$";}];
-          excludes = [{title = "^Virtual Machine Manager$";}];
-          open-maximized = true;
-          opacity = 1.0;
-        }
-        {
-          matches = [
-            {app-id = "^Thonny$";}
-            {app-id = "^dev\\.zed\\.Zed$";}
-            {app-id = "^element$";}
-            {app-id = "^io.github.tdesktop_x64.TDesktop$";}
-            {app-id = "^telegram-desktop$";}
-            {app-id = "^wasistlos$";}
-          ];
-          open-maximized = true;
         }
         {
           matches = [
             {
               app-id = "^librewolf$";
               title = "^(Picture-in-Picture|Library|About LibreWolf)$";
-            }
-            {
-              app-id = "^dev\\.zed\\.Zed$";
-              title = "Zed — Settings";
             }
             {
               app-id = "org.remmina.Remmina";
@@ -299,28 +235,22 @@
         }
         {
           matches = [{app-id = "^librewolf$";}];
+          open-maximized = true;
           open-on-workspace = "main";
         }
         {
-          matches = [{app-id = "^steam$";} {app-id = "^heroic$";} {app-id = "^steam_app_";} {app-id = "^rusty-path-of-building-";} {app-id = "\.exe$";}];
+          matches = [{app-id = "steam";} {app-id = "net.lutris.Lutris";}];
           open-on-workspace = "gaming";
         }
         {
-          matches = [{app-id = "^dev\\.zed\\.Zed$";} {app-id = "^Thonny$";}];
-          open-on-workspace = "dev";
-        }
-        {
-          matches = [{app-id = "^io.github.tdesktop_x64.TDesktop$";} {app-id = "^telegram-desktop$";} {app-id = "^wasistlos$";} {app-id = "^element$";}];
-          open-on-workspace = "comm";
-        }
-        {
-          matches = [{app-id = "^libreoffice-";} {app-id = "^gimp";} {app-id = "^lyx$";} {app-id = "^scribus$";} {app-id = "^krita$";} {app-id = "^org.gnome.SimpleScan$";}];
-          open-on-workspace = "office";
+          matches = [{app-id = "^steam_app_";} {app-id = "^rusty-path-of-building-";} {app-id = "\.exe$";}];
+          open-maximized = true;
+          open-on-workspace = "gaming";
         }
         {
           matches = [
             {
-              app-id = "^steam$";
+              app-id = "steam";
               title = "^notificationtoasts_\\d+_desktop$";
             }
           ];
@@ -330,14 +260,13 @@
             relative-to = "bottom-right";
           };
         }
-<<<<<<< HEAD
         {
-          matches = [{app-id = "^dev\\.zed\\.Zed$";} {app-id = "codium";} {app-id = "VSCodium";} {app-id = "Thonny";} {app-id = "jetbrains-studio";}];
+          matches = [{app-id = "codium";} {app-id = "VSCodium";} {app-id = "Thonny";} {app-id = "jetbrains-studio";}];
           open-maximized = true;
           open-on-workspace = "dev";
         }
         {
-          matches = [{app-id = "io.github.tdesktop_x64.TDesktop";} {app-id = "telegram-desktop";} {app-id = "wasistlos";} {app-id = "element";}];
+          matches = [{app-id = "hexchat";} {app-id = "io.github.tdesktop_x64.TDesktop";} {app-id = "telegram-desktop";} {app-id = "wasistlos";} {app-id = "element";}];
           open-maximized = true;
           open-on-workspace = "comm";
         }
@@ -347,10 +276,9 @@
           open-on-workspace = "office";
         }
         {
-          matches = [{app-id = "^dev\\.zed\\.Zed$";} {app-id = "codium";} {app-id = "org.gnome.Nautilus";} {app-id = "qalculate-gtk";} {app-id = "VSCodium";} {app-id = "com.danklinux.dankcalendar";} {app-id = "com.danklinux.dms";}];
+          matches = [{app-id = "codium";} {app-id = "org.gnome.Nautilus";} {app-id = "qalculate-gtk";} {app-id = "VSCodium";} {app-id = "com.danklinux.dankcalendar";}];
           draw-border-with-background = false;
-          opacity = 0.90;
-          background-effect.blur = true;
+          opacity = 0.95;
         }
       ];
 
@@ -359,7 +287,7 @@
         center-focused-column = "never";
         empty-workspace-above-first = true;
         background-color = "transparent";
-        preset-column-widths = [{proportion = 1.0;} {proportion = 0.5;} {proportion = 0.66667;} {proportion = 0.33333;}];
+        preset-column-widths = [{proportion = 0.33333;} {proportion = 0.5;} {proportion = 0.66667;}];
         default-column-width = {proportion = 0.5;};
         preset-window-heights = [{proportion = 0.33333;} {proportion = 0.5;} {proportion = 1.0;}];
         border = {
@@ -374,10 +302,10 @@
           position = "right";
           gaps-between-tabs = 2;
           corner-radius = 8;
-          active.color = config.lib.stylix.colors.withHashtag.base08;
-          inactive.color = config.lib.stylix.colors.withHashtag.base06;
+          active.color = "red";
+          inactive.color = "gray";
         };
-        insert-hint = {display.color = config.lib.stylix.colors.withHashtag.base08;};
+        insert-hint = {display.color = "#ffc87f80";};
       };
     };
   };

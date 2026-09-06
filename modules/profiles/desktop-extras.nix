@@ -17,7 +17,7 @@
     hunspellDicts.de_DE
     hunspellDicts.en_US
     krita
-    libreoffice-fresh
+    libreoffice-stable
     lm_sensors
     loupe
     lyx
@@ -28,7 +28,7 @@
     scribus
     stellarium
     tenacity
-    texlive.combined.scheme-small
+    texliveBasic
     timg
     tor-browser
     transmission_4-gtk

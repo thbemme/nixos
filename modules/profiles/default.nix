@@ -72,7 +72,7 @@ in {
     VISUAL = "vim";
   };
 
-  services.journald.extraConfig = "SystemMaxUse=1G";
+  services.journald.settings.Journal.SystemMaxUse = "1G";
   systemd.coredump.enable = false;
 
   # Allow unfree packages

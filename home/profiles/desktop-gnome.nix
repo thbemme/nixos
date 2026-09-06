@@ -32,11 +32,7 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
       "firefox-esr.desktop"
       "com.mitchellh.ghostty.desktop"
       "org.gnome.Nautilus.desktop"
-<<<<<<< HEAD
-      "zeditor.desktop"
-=======
       "dev.zed.Zed.desktop"
->>>>>>> origin/main
       "steam.desktop"
       "Path of Exile.desktop"
       "Path of Exile 2.desktop"
