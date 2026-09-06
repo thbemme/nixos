@@ -3,7 +3,6 @@
   vars,
   ...
 }: {
-
   environment.systemPackages = with pkgs; [
     _64gram
     amberol

@@ -85,10 +85,10 @@
 
         "Mod+WheelScrollDown".action = focus-column-right;
         "Mod+WheelScrollUp".action = focus-column-left;
-        "Mod+Ctrl+WheelScrollDown".action = move-column-right;
-        "Mod+Ctrl+WheelScrollUp".action = move-column-left;
-        "Mod+Shift+WheelScrollDown".action = focus-workspace-down;
-        "Mod+Shift+WheelScrollUp".action = focus-workspace-up;
+        "Mod+Shift+WheelScrollDown".action = move-column-right;
+        "Mod+Shift+WheelScrollUp".action = move-column-left;
+        "Mod+Ctrl+WheelScrollDown".action = focus-workspace-down;
+        "Mod+Ctrl+WheelScrollUp".action = focus-workspace-up;
 
         "Mod+Minus".action = switch-preset-window-width;
         "Mod+Shift+Minus".action = switch-preset-window-height;
@@ -119,6 +119,8 @@
         "Mod+Shift+Ctrl+Right".action = move-column-to-monitor-right;
         "Mod+Shift+Ctrl+Up".action = move-column-to-workspace-up;
         "Mod+Shift+Ctrl+Down".action = move-column-to-workspace-down;
+
+        "Mod+Shift+Tab".action = move-workspace-to-monitor-next;
 
         "Mod+Tab".action = toggle-overview;
         "Mod+Home".action = focus-column-first;
@@ -218,32 +220,56 @@
             top-left = radius;
             top-right = radius;
           };
+          opacity = config.stylix.opacity.terminal;
+          background-effect.blur = true;
           clip-to-geometry = true;
+          draw-border-with-background = false;
         }
         {
           matches = [{is-window-cast-target = true;}];
-          shadow = {
+          focus-ring = {
             enable = true;
-            color = config.lib.stylix.colors.withHashtag.base08;
-            spread = 2;
-            softness = 0;
-            offset = {
-              x = 0;
-              y = 0;
-            };
+            width = 2;
+            active.color = config.lib.stylix.colors.withHashtag.base08;
+            inactive.color = config.lib.stylix.colors.withHashtag.base0A;
           };
         }
         {
-          matches = [{is-active = false;}];
-          opacity = 0.95;
-          background-effect.blur = true;
+          matches = [{app-id = "com.mitchellh.ghostty";}];
+          open-on-workspace = "main";
         }
         {
-          matches = [{app-id = "com.mitchellh.ghostty";}];
-          draw-border-with-background = false;
-          opacity = 0.90;
-          background-effect.blur = true;
-          open-on-workspace = "main";
+          matches = [
+            {app-id = "\.exe$";}
+            {app-id = "^gimp";}
+            {app-id = "^libreoffice-";}
+            {app-id = "^librewolf$";}
+            {app-id = "^org.gnome.Boxes$";}
+            {app-id = "^rusty-path-of-building-";}
+            {app-id = "^krita$";}
+            {app-id = "^lyx$";}
+            {app-id = "^org.gnome.SimpleScan$";}
+            {app-id = "^scribus$";}
+          ];
+          open-maximized = true;
+          opacity = 1.0;
+        }
+        {
+          matches = [{app-id = "^.virt-manager-wrapped$";}];
+          excludes = [{title = "^Virtual Machine Manager$";}];
+          open-maximized = true;
+          opacity = 1.0;
+        }
+        {
+          matches = [
+            {app-id = "^Thonny$";}
+            {app-id = "^dev\\.zed\\.Zed$";}
+            {app-id = "^element$";}
+            {app-id = "^io.github.tdesktop_x64.TDesktop$";}
+            {app-id = "^telegram-desktop$";}
+            {app-id = "^wasistlos$";}
+          ];
+          open-maximized = true;
         }
         {
           matches = [
@@ -273,22 +299,28 @@
         }
         {
           matches = [{app-id = "^librewolf$";}];
-          open-maximized = true;
           open-on-workspace = "main";
         }
         {
-          matches = [{app-id = "steam";} {app-id = "net.lutris.Lutris";}];
+          matches = [{app-id = "^steam$";} {app-id = "^heroic$";} {app-id = "^steam_app_";} {app-id = "^rusty-path-of-building-";} {app-id = "\.exe$";}];
           open-on-workspace = "gaming";
         }
         {
-          matches = [{app-id = "^steam_app_";} {app-id = "^rusty-path-of-building-";} {app-id = "\.exe$";}];
-          open-maximized = true;
-          open-on-workspace = "gaming";
+          matches = [{app-id = "^dev\\.zed\\.Zed$";} {app-id = "^Thonny$";}];
+          open-on-workspace = "dev";
+        }
+        {
+          matches = [{app-id = "^io.github.tdesktop_x64.TDesktop$";} {app-id = "^telegram-desktop$";} {app-id = "^wasistlos$";} {app-id = "^element$";}];
+          open-on-workspace = "comm";
+        }
+        {
+          matches = [{app-id = "^libreoffice-";} {app-id = "^gimp";} {app-id = "^lyx$";} {app-id = "^scribus$";} {app-id = "^krita$";} {app-id = "^org.gnome.SimpleScan$";}];
+          open-on-workspace = "office";
         }
         {
           matches = [
             {
-              app-id = "steam";
+              app-id = "^steam$";
               title = "^notificationtoasts_\\d+_desktop$";
             }
           ];
@@ -298,6 +330,7 @@
             relative-to = "bottom-right";
           };
         }
+<<<<<<< HEAD
         {
           matches = [{app-id = "^dev\\.zed\\.Zed$";} {app-id = "codium";} {app-id = "VSCodium";} {app-id = "Thonny";} {app-id = "jetbrains-studio";}];
           open-maximized = true;
@@ -341,8 +374,8 @@
           position = "right";
           gaps-between-tabs = 2;
           corner-radius = 8;
-          active.color = "red";
-          inactive.color = "gray";
+          active.color = config.lib.stylix.colors.withHashtag.base08;
+          inactive.color = config.lib.stylix.colors.withHashtag.base06;
         };
         insert-hint = {display.color = config.lib.stylix.colors.withHashtag.base08;};
       };
