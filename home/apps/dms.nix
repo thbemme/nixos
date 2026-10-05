@@ -78,12 +78,7 @@
         };
       };
       dankActions.enable = true;
-      dankBatteryAlerts = {
-        enable = true;
-        settings = {
-          criticalThreshold = 10;
-        };
-      };
+      dankNotepadModule.enable = true;
       niriWindows.enable = true;
     };
     session = {
@@ -140,11 +135,13 @@
           name = "Main Bar";
           enabled = true;
           position = 0;
+          attachToScreenEdge = true;
           screenPreferences = [
             "all"
           ];
           showOnLastDisplay = true;
-          transparency = 0.5;
+          transparency = 1;
+          innerPadding = 0;
           leftWidgets = [
             "launcherButton"
             {

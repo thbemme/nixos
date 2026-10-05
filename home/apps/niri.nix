@@ -101,15 +101,15 @@
         "Mod+Up".action = focus-window-or-workspace-up;
         "Mod+Down".action = focus-window-or-workspace-down;
 
-        "Mod+Shift+Left".action = move-column-left;
-        "Mod+Shift+Right".action = move-column-right;
-        "Mod+Shift+Up".action = move-window-up;
-        "Mod+Shift+Down".action = move-window-down;
+        "Mod+Ctrl+Left".action = move-column-left;
+        "Mod+Ctrl+Right".action = move-column-right;
+        "Mod+Ctrl+Up".action = move-window-up;
+        "Mod+Ctrl+Down".action = move-window-down;
 
-        "Mod+Ctrl+Left".action = focus-monitor-left;
-        "Mod+Ctrl+Right".action = focus-monitor-right;
-        "Mod+Ctrl+Up".action = focus-monitor-up;
-        "Mod+Ctrl+Down".action = focus-monitor-down;
+        "Mod+Shift+Left".action = focus-monitor-left;
+        "Mod+Shift+Right".action = focus-monitor-right;
+        "Mod+Shift+Up".action = focus-monitor-up;
+        "Mod+Shift+Down".action = focus-monitor-down;
 
         "Mod+Shift+Ctrl+Left".action = move-column-to-monitor-left;
         "Mod+Shift+Ctrl+Right".action = move-column-to-monitor-right;
@@ -193,6 +193,13 @@
         "5".name = "office";
       };
 
+      blur = {
+        passes = 2;
+        offset = 3.0;
+        noise = 0.03;
+        saturation = 1.0;
+      };
+
       window-rules = [
         {
           geometry-corner-radius = let
@@ -203,6 +210,11 @@
             top-left = radius;
             top-right = radius;
           };
+          opacity = config.stylix.opacity.terminal;
+          background-effect = {
+            blur = true;
+            xray = false;
+          };
           clip-to-geometry = true;
         }
         {
@@ -210,6 +222,40 @@
           draw-border-with-background = false;
           opacity = 0.95;
           open-on-workspace = "main";
+        }
+        {
+          matches = [
+            {app-id = "\.exe$";}
+            {app-id = "^app.organicmaps.desktop$";}
+            {app-id = "^gimp";}
+            {app-id = "^libreoffice-";}
+            {app-id = "^librewolf$";}
+            {app-id = "^org.gnome.Boxes$";}
+            {app-id = "^rusty-path-of-building-";}
+            {app-id = "^krita$";}
+            {app-id = "^lyx$";}
+            {app-id = "^org.gnome.SimpleScan$";}
+            {app-id = "^scribus$";}
+          ];
+          open-maximized = true;
+          opacity = 1.0;
+        }
+        {
+          matches = [{app-id = "^.virt-manager-wrapped$";}];
+          excludes = [{title = "^Virtual Machine Manager$";}];
+          open-maximized = true;
+          opacity = 1.0;
+        }
+        {
+          matches = [
+            {app-id = "^Thonny$";}
+            {app-id = "^dev\\.zed\\.Zed$";}
+            {app-id = "^element$";}
+            {app-id = "^io.github.tdesktop_x64.TDesktop$";}
+            {app-id = "^telegram-desktop$";}
+            {app-id = "^wasistlos$";}
+          ];
+          open-maximized = true;
         }
         {
           matches = [

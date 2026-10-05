@@ -13,7 +13,7 @@
 
   systemd.sleep.settings.Sleep = {
     HibernateOnACPower = "no";
-    HibernateDelaySec = "30min";
+    HibernateDelaySec = "360min";
     SuspendState = "mem";
   };
 }
