@@ -216,6 +216,17 @@
             xray = false;
           };
           clip-to-geometry = true;
+          draw-border-with-background = false;
+        }
+        {
+          matches = [{is-window-cast-target = true;}];
+          focus-ring = {
+            enable = true;
+            width = 2;
+            active.color = config.lib.stylix.colors.withHashtag.base08;
+            inactive.color = config.lib.stylix.colors.withHashtag.base0A;
+          };
+          clip-to-geometry = true;
         }
         {
           matches = [{app-id = "com.mitchellh.ghostty";}];

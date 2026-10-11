@@ -15,7 +15,6 @@
     pwvucontrol
     qalculate-gtk
     simple-scan
-    wiremix
   ];
 
   home.sessionVariables = {

@@ -3,18 +3,20 @@
   pkgs,
   ...
 }: {
-  programs.fish = {
+  programs.fish = let
+    fishPlugin = pkg: {
+      name = pkg.pname;
+      inherit (pkg) src;
+    };
+  in {
     enable = true;
-    plugins = with pkgs.fishPlugins; [
-      {
-        name = "fzf-fish";
-        inherit (fzf-fish) src;
-      }
-      {
-        name = "grc";
-        inherit (grc) src;
-      }
-    ];
+    plugins = map fishPlugin (with pkgs.fishPlugins; [
+      autopair
+      fzf-fish
+      grc
+      puffer
+    ]);
+
     functions = {
       fish_greeting = ''
         # Show kernel information
@@ -78,10 +80,11 @@
             nh search "$argv"
         else if ! $nixshell_cmd --packages "$argv[1]" --run "$argv"
             echo "Command not found or error while executing \"$argv\". Opening normal nix-shell..."
-            nix-shell --packages "$argv[1]"
+            $nixshell_cmd --packages "$argv[1]"
         end
       '';
       nix-shell = "command nix-shell --command fish $argv";
+      nom-shell = "command nom-shell --command fish $argv";
     };
     shellAliases = {
       cat = "${lib.getExe pkgs.bat}";
