@@ -49,18 +49,18 @@
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-nixpkgs-droid.url = "github:NixOS/nixpkgs/88d3861";
-home-manager-droid = {
-  url = "github:nix-community/home-manager/c909892";
-  inputs.nixpkgs.follows = "nixpkgs-droid";
-};
-nix-on-droid = {
-  url = "github:nix-community/nix-on-droid/release-24.05";
-  inputs = {
-    nixpkgs.follows = "nixpkgs-droid";
-    home-manager.follows = "home-manager-droid";
-  };
-};
+    nixpkgs-droid.url = "github:NixOS/nixpkgs/88d3861";
+    home-manager-droid = {
+      url = "github:nix-community/home-manager/c909892";
+      inputs.nixpkgs.follows = "nixpkgs-droid";
+    };
+    nix-on-droid = {
+      url = "github:nix-community/nix-on-droid/release-24.05";
+      inputs = {
+        nixpkgs.follows = "nixpkgs-droid";
+        home-manager.follows = "home-manager-droid";
+      };
+    };
   };
 
   outputs = {
