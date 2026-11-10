@@ -18,30 +18,33 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    stylix.url = "github:nix-community/stylix"; #/release-26.05";
+    stylix = {
+      url = "github:nix-community/stylix"; #/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     niri = {
       url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
+    dux-shell = {
+      url = "github:duxlabs-dev/dux-shell/stable-2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    dms-plugin-registry = {
-      url = "github:AvengeMedia/dms-plugin-registry";
+    dux-plugin-registry = {
+      url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    danksearch = {
-      url = "github:AvengeMedia/danksearch";
+    dux-search = {
+      url = "github:duxlabs-dev/dux-search/stable-2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    dankcalendar = {
-      url = "github:AvengeMedia/dankcalendar";
+    dux-calendar = {
+      url = "github:duxlabs-dev/dux-calendar/stable-2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

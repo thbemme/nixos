@@ -9,9 +9,11 @@
     inputs.niri.homeModules.stylix
   ];
 
+  nixpkgs.overlays = [inputs.niri.overlays.niri];
+
   programs.niri = {
     enable = true;
-    package = pkgs.niri;
+    package = pkgs.niri-unstable;
 
     settings = {
       overview = {
@@ -60,7 +62,12 @@
         };
       };
 
-      gestures.hot-corners.enable = false;
+      gestures.hot-corners = {
+        top-left = false;
+        top-right = false;
+        bottom-left = false;
+        bottom-right = false;
+      };
 
       spawn-at-startup = [
         {command = ["ghostty" "-e" "rmpc"];}
@@ -74,9 +81,18 @@
         "Mod+b".action = spawn "librewolf";
         "Mod+Shift+b".action = spawn "tor-browser";
         "Mod+n".action = spawn "nautilus";
-        "Menu".action = spawn "dms" "ipc" "launcher" "toggle";
-        #"Mod".release = toggle-overview; # https://github.com/niri-wm/niri/pull/2456
-        "Mod+Alt+l".action = spawn "loginctl" "lock-session";
+        "Mod+Shift+n".action = spawn "ghostty" "-e" "yazi";
+        "Mod+v".action = spawn "dms" "ipc" "notepad" "toggle";
+        "Mod+Shift+v".action = spawn "ghostty" "-e" "nvim";
+        "Menu" = {
+          action = spawn "dms" "ipc" "launcher" "toggle";
+          repeat = false;
+        };
+        "Mod" = {
+          release = spawn "dms" "ipc" "launcher" "toggle";
+          repeat = false;
+        };
+        "Mod+Shift+l".action = spawn "loginctl" "lock-session";
         "Mod+c".action = spawn "dcal" "toggle";
 
         "Mod+WheelScrollDown".action = focus-column-right;
@@ -243,6 +259,7 @@
             {app-id = "^librewolf$";}
             {app-id = "^org.gnome.Boxes$";}
             {app-id = "^rusty-path-of-building-";}
+            {app-id = "^steam_app_default";}
             {app-id = "^krita$";}
             {app-id = "^lyx$";}
             {app-id = "^org.gnome.SimpleScan$";}
@@ -282,7 +299,7 @@
             {app-id = "com.nextcloud.desktopclient.nextcloud";}
             {app-id = "mpv";}
             {app-id = "qalculate-gtk";}
-            {app-id = "com.danklinux.dankcalendar";}
+            {app-id = "dev.duxlabs.calendar";}
             {title = "^Open File";}
             {title = "^Open Folder";}
             {title = "^Rename \"";}
