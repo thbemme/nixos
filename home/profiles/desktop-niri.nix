@@ -1,17 +1,19 @@
 {pkgs, ...}: {
   imports = [
-    ../apps/dms.nix
+    ../apps/dms
     ../apps/mpv.nix
-    ../apps/niri.nix
+    ../apps/niri
     ../apps/rmpc.nix
     ../apps/yazi.nix
   ];
 
   home.packages = with pkgs; [
+    brightnessctl
     kdePackages.qt6ct
     libqalculate
     organicmaps
     nautilus
+    playerctl
     pwvucontrol
     qalculate-gtk
     simple-scan
