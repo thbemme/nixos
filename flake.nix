@@ -132,6 +132,7 @@
       puffy = nixosConfig {
         configPath = ./hosts/puffy/configuration.nix;
         gpuAcceleration = true;
+        useUnstable = true;
       };
       PWXCFPC6C4 = nixosConfig {
         configPath = ./hosts/wsl/configuration.nix;
