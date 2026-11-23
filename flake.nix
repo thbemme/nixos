@@ -3,7 +3,8 @@
   description = "NixOS config flake";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    #nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst"
+    nixpkgs.url = "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     nixos-hardware = {
@@ -132,7 +133,6 @@
       puffy = nixosConfig {
         configPath = ./hosts/puffy/configuration.nix;
         gpuAcceleration = true;
-        useUnstable = true;
       };
       PWXCFPC6C4 = nixosConfig {
         configPath = ./hosts/wsl/configuration.nix;
