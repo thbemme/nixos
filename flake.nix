@@ -3,8 +3,8 @@
   description = "NixOS config flake";
 
   inputs = {
-    #nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
-    nixpkgs.url = "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta107.c3961383e349/nixexprs.tar.zst";
+    #nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst"
+    nixpkgs.url = "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     nixos-hardware = {
