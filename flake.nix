@@ -4,7 +4,7 @@
 
   inputs = {
     #nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
-    nixpkgs.url = "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta1.f48af937b95f/nixexprs.tar.zst";
+    nixpkgs.url = "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta107.c3961383e349/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     nixos-hardware = {
@@ -13,7 +13,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager"; #/release-26.05";
+      url = "github:nix-community/home-manager"; #/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,7 +23,7 @@
     };
 
     stylix = {
-      url = "github:nix-community/stylix"; #/release-26.05";
+      url = "github:nix-community/stylix"; #/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

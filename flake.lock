@@ -520,13 +520,13 @@
     "nixpkgs": {
       "locked": {
         "lastModified": 315532800,
-        "narHash": "sha256-5uupFJcBqE71SwECtiHaZYnrSuTvxpXulIZzUiKOh/E=",
+        "narHash": "sha256-SdYxYKXc2K8FHV1/hY8FTnm4iLwxPrVt30I2zDH0ZX0=",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta1.f48af937b95f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta107.c3961383e349/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta1.f48af937b95f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta107.c3961383e349/nixexprs.tar.zst"
       }
     },
     "nixpkgs-docs": {
