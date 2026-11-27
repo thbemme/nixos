@@ -27,7 +27,7 @@
   services.lact = {
     enable = true;
     settings = {
-      version = 5;
+      version = 7;
       apply_settings_timer = 5;
       current_profile = null;
       auto_switch_profiles = false;

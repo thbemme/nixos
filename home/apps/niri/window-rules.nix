@@ -21,7 +21,7 @@
   ];
 
   mainApps = ["com.mitchellh.ghostty" "^librewolf$" "^org.ladybird.Ladybird$"];
-  gameApps = ["^steam$" "^heroic$" "^steam_app_" "^rusty-path-of-building-" "\\.exe$"];
+  gameApps = ["^steam$" "^com.heroicgameslauncher.hgl$" "^steam_app_" "^rusty-path-of-building-" "\\.exe$"];
   devApps = ["^dev\\.zed\\.Zed$" "^Thonny$"];
   commApps = ["^io.github.tdesktop_x64.TDesktop$" "^telegram-desktop$" "^wasistlos$" "^element$"];
   officeApps = ["^libreoffice-" "^gimp" "^lyx$" "^scribus$" "^krita$" "^org.gnome.SimpleScan$"];
