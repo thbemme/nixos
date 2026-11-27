@@ -144,11 +144,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795758876,
-        "narHash": "sha256-Q8zKu6soHGJ24bU9yLZV/XerrjHAK9CJkes65tndD/o=",
+        "lastModified": 1795796193,
+        "narHash": "sha256-08gKJdKGRO/7irUeOkFVxSZLTuQYJueJ/Eg2WSszhx8=",
         "owner": "duxlabs-dev",
         "repo": "dux-plugin-registry",
-        "rev": "5db63d5176456d5e86e4990bfae01da145f62cc1",
+        "rev": "585d64ccfbd1f3b63b119bbff412c599a5bf86eb",
         "type": "github"
       },
       "original": {
@@ -377,11 +377,11 @@
         "xwayland-satellite-unstable": "xwayland-satellite-unstable"
       },
       "locked": {
-        "lastModified": 1795692049,
-        "narHash": "sha256-7aCbtQeJp9iAT3sNFLhmUcMqRocsX1Kil4cMsw+kkfc=",
+        "lastModified": 1795803208,
+        "narHash": "sha256-pOn6cRjOYu1Z4KnKqRd1uJ6i3xZYkOTZ4W9yyMCqh1g=",
         "owner": "epireyn",
         "repo": "niri-flake",
-        "rev": "91ec3c3e30726d20419da4da8851d1bc08d818f1",
+        "rev": "e2cfca03df5dba790c5d8b5380729733b81fd2a8",
         "type": "github"
       },
       "original": {
@@ -410,11 +410,11 @@
     "niri-unstable": {
       "flake": false,
       "locked": {
-        "lastModified": 1795582935,
-        "narHash": "sha256-yif75UVBA3wY6uafe0CdpbSm9CL8d2rYYNKdDYXuBIE=",
+        "lastModified": 1795783720,
+        "narHash": "sha256-g85cCVVs4TkbcY3uLNzwuKwsmW1Nx4n7K0lw141kcPs=",
         "owner": "niri-wm",
         "repo": "niri",
-        "rev": "6072f67d9fe0f1c1182f72cc5d4f2ca5f047bf9e",
+        "rev": "af0f7f382300633a8fe672a8306c4c9215f3a5b0",
         "type": "github"
       },
       "original": {
@@ -520,13 +520,13 @@
     "nixpkgs": {
       "locked": {
         "lastModified": 315532800,
-        "narHash": "sha256-rFMcdI6uXRTGbu1kcdiTJIlVX6IPiTBLGH+W4bhMcGo=",
+        "narHash": "sha256-GIhw+LfzUV7kQKhm6F76Qpj27TACqgxyUTnaMBoEmk8=",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta149.0f89d6d3232f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta289.2289992d5d1e/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta149.0f89d6d3232f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11beta289.2289992d5d1e/nixexprs.tar.zst"
       }
     },
     "nixpkgs-docs": {
