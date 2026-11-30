@@ -4,49 +4,59 @@
   vars,
   ...
 }: {
+  # Development and CLI tools
   environment.systemPackages =
     (with pkgs; [
-      # Development Tools
+      # Android development
       android-tools
+      scrcpy
+
+      # Nix tooling
+      nix-output-monitor
+      nix-prefetch-git
+      nix-update
+      nixpkgs-review
+
+      # Version control and docs
       delta
       gh
       glow
+
+      # Build toolchain
       gnumake
       gperf
       jdk
       libxml2
       lzop
       m4
-      moreutils
       ncurses5
-      nix-output-monitor
-      nix-prefetch-git
-      nix-update
-      nixpkgs-review
       openssl
       perl
-      prettier
-      procps
-      rustfmt
       schedtool
+      zlib
+
+      # Formatting and linting
+      prettier
+      rustfmt
       shellcheck
       shfmt
-      thonny
 
-      # Utilities
-      scrcpy
+      # System inspection
+      moreutils
+      procps
+
+      # Misc
+      thonny
       unzip
       util-linux
       zip
-      zlib
     ])
     ++ (with pkgs-unstable; [
-      # Unstable packages
       android-studio
-      #ladybird
     ]);
 
   users.users.${vars.user}.extraGroups = ["kvm" "adbusers" "dialout"];
 
+  # Compressed swap in RAM
   zramSwap.memoryPercent = 100;
 }

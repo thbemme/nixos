@@ -8,7 +8,7 @@ _: {
     ../../modules/profiles/desktop-extras.nix
     ../../modules/profiles/desktop-minimal.nix
     ../../modules/profiles/desktop-niri.nix
-    ../../modules/profiles/dev.nix
+    ../../modules/profiles/dev-tools.nix
     ../../modules/profiles/gaming.nix
     ../../modules/profiles/home.nix
     ../../modules/profiles/security.nix

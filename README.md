@@ -49,7 +49,7 @@ Niri + Dank Material Shell with [Rose Pine theme](https://rosepinetheme.com/):
 
 | Module                                                        | Description                                       |
 | ------------------------------------------------------------- | ------------------------------------------------- |
-| [Development](modules/profiles/dev.nix)                       | Thonny, Android Studio (unstable)                 |
+| [Development](modules/profiles/dev-tools.nix)                       | Thonny, Android Studio (unstable)                 |
 | [Gaming](modules/profiles/gaming.nix)                         | Heroic, Steam, Wine                               |
 | [GNOME](modules/profiles/desktop-gnome.nix)                   | Fallback GNOME desktop environment                |
 | [GUI Extras](modules/profiles/desktop-extras.nix)             | Additional GUI configuration                      |
