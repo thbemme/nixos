@@ -78,7 +78,7 @@ in {
       (toggle "audioOutput" 3 0 4)
       (toggle "audioInput" 3 4 4)
       (toggle "darkMode" 4 0 2)
-      (toggle "nightMode" 4 2 2)
+      (toggle "builtin_vpn" 4 2 2)
       (toggle "doNotDisturb" 4 4 2)
       (toggle "idleInhibitor" 4 6 2)
     ];

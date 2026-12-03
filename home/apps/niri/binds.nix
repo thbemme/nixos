@@ -64,10 +64,10 @@ in {
     ### Focus / scroll
     "Mod+WheelScrollDown".action = focus-column-right;
     "Mod+WheelScrollUp".action = focus-column-left;
-    "Mod+Shift+WheelScrollDown".action = move-column-right;
-    "Mod+Shift+WheelScrollUp".action = move-column-left;
-    "Mod+Ctrl+WheelScrollDown".action = focus-workspace-down;
-    "Mod+Ctrl+WheelScrollUp".action = focus-workspace-up;
+    "Mod+Ctrl+WheelScrollDown".action = move-column-right;
+    "Mod+Ctrl+WheelScrollUp".action = move-column-left;
+    "Mod+Shift+WheelScrollDown".action = focus-workspace-down;
+    "Mod+Shift+WheelScrollUp".action = focus-workspace-up;
 
     "Mod+Left".action = focus-column-left;
     "Mod+Right".action = focus-column-right;
