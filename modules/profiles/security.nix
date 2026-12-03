@@ -3,26 +3,30 @@
   vars,
   ...
 }: {
+  # Security auditing and penetration testing
   environment.systemPackages = with pkgs; [
-    gobuster
-    lynis
-    nikto
+    # Network discovery
     nmap
-    ssh-audit
     subfinder
-    #wapiti
+
+    # Web security
+    gobuster
+    nikto
+    # wapiti
+
+    # System auditing
+    lynis
+    ssh-audit
   ];
 
+  # Network packet analysis
   programs.wireshark = {
     enable = true;
     package = pkgs.wireshark;
   };
 
-  users.users.${vars.user}.extraGroups = ["wireshark"];
-
-  services.udev = {
-    extraRules = ''
-      SUBSYSTEM=="usbmon", GROUP="wireshark", MODE="0640"
-    '';
-  };
+  # Allow packet capture without running Wireshark as root
+  users.users.${vars.user}.extraGroups = [
+    "wireshark"
+  ];
 }

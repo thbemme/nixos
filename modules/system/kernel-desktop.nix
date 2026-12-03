@@ -12,7 +12,6 @@ in {
 
   # Bootloader
   boot = {
-    initrd.systemd.enable = true;
     kernelPackages = kernelPackage;
     loader = {
       efi.canTouchEfiVariables = true;

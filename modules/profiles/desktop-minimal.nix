@@ -1,15 +1,17 @@
 {vars, ...}: {
-  # Configure keymap in Wayland
+  # Desktop (X11/Wayland keymap)
   services.xserver = {
     enable = true;
-    xkb.layout = "de";
-    xkb.variant = "nodeadkeys";
+    xkb = {
+      layout = "de";
+      variant = "nodeadkeys";
+    };
   };
 
-  # Automatic Timezone Daemon
+  # Automatic timezone
   services.automatic-timezoned.enable = true;
 
-  # Enable sound with pipewire.
+  # Sound: PipeWire
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -17,56 +19,40 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    extraConfig.pipewire = {
-      "98-crackling-fix" = {
-        "context.properties" = {
-          "default.clock.quantum" = 1024;
-          "default.clock.min-quantum" = 1024;
-          "default.clock.max-quantum" = 8192;
-        };
-      };
+    # Larger quantum to avoid crackling
+    extraConfig.pipewire."98-crackling-fix"."context.properties" = {
+      "default.clock.quantum" = 1024;
+      "default.clock.min-quantum" = 1024;
+      "default.clock.max-quantum" = 8192;
     };
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    #media-session.enable = true;
   };
 
-  # Enable networking
+  # Networking
   networking.networkmanager.enable = true;
   users.users.${vars.user}.extraGroups = ["networkmanager"];
 
+  # Process scheduling
   services.system76-scheduler = {
     enable = true;
     useStockConfig = true;
   };
 
-  # Disable bluetooth on boot
+  # Bluetooth: enabled, but powered off at boot
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = false;
     settings = {
       General = {
-        # Shows battery charge of connected devices on supported
-        # Bluetooth adapters. Defaults to 'false'.
+        # Show battery charge of connected devices on supported adapters
         Experimental = true;
-        # When enabled other devices can connect faster to us, however
-        # the tradeoff is increased power consumption. Defaults to
-        # 'false'.
+        # Other devices can connect faster, at the cost of power consumption
         FastConnectable = true;
       };
-      Policy = {
-        # Enable all controllers when they are found. This includes
-        # adapters present on start as well as adapters that are plugged
-        # in later on. Defaults to 'true'.
-        AutoEnable = true;
-      };
+      Policy.AutoEnable = true; # Enable all controllers when found
     };
   };
 
-  # Kill applications on OOM... prior to the desktop locking up.
+  # Kill applications on OOM, before the desktop locks up
   services.earlyoom = {
     enable = true;
     enableNotifications = true;
@@ -79,7 +65,7 @@
       "^(gnome-shell|wayland|niri|dms)$"
       "--avoid"
       "^(gdm|sddm|lightdm|greetd)$"
-      # Prefer killing these types of processes first
+      # Prefer killing these first
       "--prefer"
       "^(chrome|chromium|firefox|librewolf|electron)$"
       "--prefer"
@@ -87,10 +73,6 @@
     ];
   };
 
-  # Additional home manager settings
-  home-manager = {
-    users = {
-      "${vars.user}" = import ../../home/profiles/desktop-minimal.nix;
-    };
-  };
+  # Home Manager
+  home-manager.users.${vars.user} = import ../../home/profiles/desktop-minimal.nix;
 }

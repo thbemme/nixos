@@ -7,12 +7,12 @@
         name = "out.png";
         dontUnpack = true;
         src = pkgs.fetchurl {
-          url = "https://nixos.org/_astro/nixos-logo-26.05-yarara-lores.xm7Ks20R_2fU286.webp";
-          hash = "sha256-N5z7WRB/tYM9md8Ww2E0SH+hjmn27zSvzTcFkVlcIqc=";
+          url = "https://nixos.org/_astro/nixos-logo-26.11-zokor-lores.DYizLfOF_ZVV3a9.webp";
+          hash = "sha256-ZFgYLLLMGaV+c7qJGNTQc+Hc80E3Ht9SoZTPeA50Cxs=";
         };
         nativeBuildInputs = with pkgs; [imagemagick];
         buildPhase = ''
-          magick $src -background none -resize 300x300 nix-plymouth-logo.png
+          magick $src -transparent white -resize 300x300 nix-plymouth-logo.png
         '';
         installPhase = ''
           install -Dm0644 nix-plymouth-logo.png $out
@@ -22,7 +22,6 @@
 
     # Enable "Silent Boot"
     consoleLogLevel = 3;
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
       "splash"

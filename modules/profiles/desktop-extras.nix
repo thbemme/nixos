@@ -3,6 +3,7 @@
   vars,
   ...
 }: {
+  # Desktop applications
   environment.systemPackages = with pkgs; [
     _64gram
     cryptomator
@@ -14,7 +15,7 @@
     hunspellDicts.de_DE
     hunspellDicts.en_US
     krita
-    libreoffice-fresh
+    libreoffice-stable
     lm_sensors
     loupe
     lyx
@@ -24,19 +25,17 @@
     remmina
     stellarium
     tenacity
-    texlive.combined.scheme-small
+    texliveBasic
     tor-browser
     transmission_4-gtk
   ];
 
-  # Appimage support
-  programs.appimage.enable = true;
-  programs.appimage.binfmt = true;
-
-  # Additional home manager settings
-  home-manager = {
-    users = {
-      "${vars.user}" = import ../../home/profiles/desktop-extras.nix;
-    };
+  # AppImage support
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
   };
+
+  # Home Manager
+  home-manager.users.${vars.user} = import ../../home/profiles/desktop-extras.nix;
 }

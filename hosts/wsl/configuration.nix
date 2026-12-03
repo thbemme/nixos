@@ -8,7 +8,7 @@
   imports = [
     # include NixOS-WSL modules
     inputs.home-manager.nixosModules.home-manager
-    <nixos-wsl/modules>
+    inputs.nixos-wsl.nixosModules.default
     ../../modules/profiles/default.nix
     ../../modules/system/hosts.nix
     #../../modules/services/llm.nix

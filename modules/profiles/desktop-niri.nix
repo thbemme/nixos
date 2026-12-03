@@ -4,31 +4,11 @@
   vars,
   ...
 }: {
-  environment.systemPackages = with pkgs; [
-    bluez
-  ];
-
-  systemd.user.services.niri-flake-polkit.enable = false;
-
   # Niri system requirements (compositor configured via home-manager)
   hardware.graphics.enable = true;
   security.polkit.enable = true;
 
-  # QT theming
-  qt.enable = true;
-
-  environment.variables.NIXOS_OZONE_WL = "1";
-
-  # # Disable default display manager
-  # services.xserver.displayManager.lightdm.enable = false;
-
-  # # Start Niri on first login on tty1
-  # environment.loginShellInit = ''
-  #   if [ -z $DISPLAY ] && [ "$(tty)" = "/dev/tty1" ]; then
-  #     niri-session -l
-  #   fi
-  # '';
-
+  # Display manager (ly) + Niri session
   services.displayManager = {
     enable = true;
     generic.environment.XDG_CURRENT_DESKTOP = "X-NIXOS-SYSTEMD-AWARE";
@@ -46,38 +26,38 @@
     };
   };
 
-  # X server for interfacing X11 apps with the Wayland protocol
+  # XWayland for X11 apps on Wayland
   programs = {
     dconf.enable = true;
     xwayland.enable = true;
   };
 
+  # Desktop services
   services = {
     accounts-daemon.enable = true;
     blueman.enable = true;
     gnome.gnome-keyring.enable = true;
     gvfs.enable = true;
     power-profiles-daemon.enable = true;
-    #seatd.enable = true;
     upower.enable = true;
   };
 
+  # Portals
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
       xdg-desktop-portal-gnome
     ];
-    config.common.default = [
-      "gtk"
-      "gnome"
-    ];
+    config.common.default = ["gtk" "gnome"];
   };
 
-  # Additional home manager settings
-  home-manager = {
-    users = {
-      "${vars.user}" = import ../../home/profiles/desktop-niri.nix;
-    };
-  };
+  # QT theming + native Wayland for Electron/Ozone apps
+  qt.enable = true;
+  environment.variables.NIXOS_OZONE_WL = "1";
+
+  systemd.user.services.niri-flake-polkit.enable = false;
+
+  # Home Manager
+  home-manager.users.${vars.user} = import ../../home/profiles/desktop-niri.nix;
 }

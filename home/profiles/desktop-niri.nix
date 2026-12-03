@@ -11,6 +11,7 @@
     brightnessctl
     kdePackages.qt6ct
     libqalculate
+    organicmaps
     nautilus
     playerctl
     pwvucontrol

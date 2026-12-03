@@ -15,12 +15,15 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
       just-perfection
       gamemode-shell-extension
       nothing-to-say
+      paperwm
       rounded-corners
       user-avatar-in-quick-settings
       user-themes
       vitals
       weather-or-not
     ];
+
+    gnomeExtensionUuids = map (x: x.extensionUuid) gnomeExtensionsList;
 
     # Favorite apps and extension UUIDs kept as separate lists for maintainability
     favoriteApps = [
@@ -33,20 +36,6 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
       "steam.desktop"
       "Path of Exile.desktop"
       "Path of Exile 2.desktop"
-    ];
-
-    enabledExtensions = [
-      "appindicatorsupport@rgcjonas.gmail.com"
-      "blur-my-shell@aunetx"
-      "dash-to-dock@micxgx.gmail.com"
-      "gamemodeshellextension@trsnaqe.com"
-      "just-perfection-desktop@just-perfection"
-      "nothing-to-say@extensions.gnome.wouter.bolsterl.ee"
-      "quick-settings-avatar@d-go"
-      "Rounded_Corners@lennart-k"
-      "user-theme@gnome-shell-extensions.gcampax.github.com"
-      "Vitals@CoreCoding.com"
-      "weatherornot@somepaulo.github.io"
     ];
   in {
     # Install the GNOME Shell extensions (package wrappers provided by Nixpkgs)
@@ -81,7 +70,7 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
       "org/gnome/shell" = {
         disable-user-extensions = false;
         favorite-apps = favoriteApps;
-        enabled-extensions = enabledExtensions;
+        enabled-extensions = gnomeExtensionUuids;
       };
 
       # Interface settings: themes, icons, cursor, clock, animations
@@ -178,9 +167,12 @@ with lib.hm.gvariant; # bring mkUint32 etc. into scope
         show-trash = false;
       };
 
-      # "org/gnome/shell/extensions/freon" = {
-      #   hot-sensors = ["__max__"];
-      # };
+      "org/gnome/shell/extensions/paperwm" = {
+        window-gap = 2;
+        horizontal-margin = 0;
+        vertical-margin = 0;
+        vertical-margin-bottom = 0;
+      };
 
       "org/gnome/shell/extensions/vitals" = {
         alphabetize = true;

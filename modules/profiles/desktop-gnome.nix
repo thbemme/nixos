@@ -13,7 +13,6 @@
     alsa-utils
     gnome-tweaks
     seahorse
-    soundconverter
   ];
 
   environment.gnome.excludePackages = with pkgs; [

@@ -1,7 +1,5 @@
 {
   inputs,
-  lib,
-  pkgs,
   vars,
   ...
 }: {
@@ -12,8 +10,6 @@
 
   programs.dank-material-shell = {
     enable = true;
-    quickshell.package =
-      lib.hiPrio inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.quickshell;
     systemd = {
       enable = true;
       restartIfChanged = true;
