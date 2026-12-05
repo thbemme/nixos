@@ -1,7 +1,6 @@
 _: {
   programs.librewolf = {
     enable = true;
-    languagePacks = ["en-US" "de"];
     settings = {
       "browser.nova.enabled" = false;
       "cookiebanners.service.mode.privateBrowsing" = 2; # Block cookie banners in private browsing

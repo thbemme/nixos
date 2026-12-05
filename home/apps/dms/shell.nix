@@ -51,6 +51,7 @@
         "udiskie"
       ];
       inherit (vars) weatherLocation weatherCoordinates;
+      configVersion = 7;
     };
 
     settings = {
@@ -69,7 +70,16 @@
 
       scrollTitleEnabled = false;
       clockDateFormat = "ddd MMM d";
-
+      weatherProviders = [
+        {
+          id = "openmeteo";
+          enabled = false;
+        }
+        {
+          id = "metno";
+          enabled = true;
+        }
+      ];
       terminalsAlwaysDark = true;
 
       # Power / idle
