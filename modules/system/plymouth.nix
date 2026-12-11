@@ -7,8 +7,8 @@
         name = "out.png";
         dontUnpack = true;
         src = pkgs.fetchurl {
-          url = "https://nixos.org/_astro/nixos-logo-26.11-zokor-lores.DYizLfOF_ZVV3a9.webp";
-          hash = "sha256-ZFgYLLLMGaV+c7qJGNTQc+Hc80E3Ht9SoZTPeA50Cxs=";
+          url = "https://nixos.org/_astro/nixos-logo-26.11-zokor-lores.CZ-A0I0S_ZQ2Ya0.webp";
+          hash = "sha256-2YEJP78KiMg/N7QGMJpABudWgDrzg2IUxYLwvz54Lo0=";
         };
         nativeBuildInputs = with pkgs; [imagemagick];
         buildPhase = ''
