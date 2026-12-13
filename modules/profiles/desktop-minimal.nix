@@ -31,12 +31,6 @@
   networking.networkmanager.enable = true;
   users.users.${vars.user}.extraGroups = ["networkmanager"];
 
-  # Process scheduling
-  services.system76-scheduler = {
-    enable = true;
-    useStockConfig = true;
-  };
-
   # Bluetooth: enabled, but powered off at boot
   hardware.bluetooth = {
     enable = true;

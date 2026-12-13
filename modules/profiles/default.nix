@@ -80,18 +80,7 @@
       HandlePowerKey = "suspend";
       HandlePowerKeyLongPress = "poweroff";
     };
-
-    # I/O schedulers per device type
-    udev.extraRules = ''
-      # NVMe SSDs: kyber, tuned for low latency and high parallelism
-      ACTION=="add|change", KERNEL=="nvme?n?", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="kyber"
-
-      # SATA SSDs and HDDs: bfq, tuned for desktop responsiveness
-      ACTION=="add|change", KERNEL=="sd*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="bfq"
-      ACTION=="add|change", KERNEL=="sd*", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
-    '';
   };
-
   # Disable coredumps
   systemd.coredump.enable = false;
 

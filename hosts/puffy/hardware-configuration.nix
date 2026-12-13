@@ -76,4 +76,5 @@
 
   # Hardware-specific settings
   hardware.amdgpu.opencl.enable = true;
+  powerManagement.cpuFreqGovernor = "schedutil";
 }
