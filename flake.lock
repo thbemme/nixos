@@ -144,11 +144,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797168761,
-        "narHash": "sha256-FKvoOf2hK3BfVMxZoTcuxJcVHiDH1c9LK8NG3a0Kzr0=",
+        "lastModified": 1797295402,
+        "narHash": "sha256-tWl3YoI/gKu07P8Bwr/VINdA2bJq46cFMKW8wcYOdfE=",
         "owner": "duxlabs-dev",
         "repo": "dux-plugin-registry",
-        "rev": "daf2e138e87faecfb2947257f787ccb352706456",
+        "rev": "a43508422a4fda8e88efaa74d4034b92f984a0f2",
         "type": "github"
       },
       "original": {
@@ -520,11 +520,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797089183,
-        "narHash": "sha256-xnDxh/L4PLj+cYEfC4Otfi7O0VabGMHUmFxlcRqAgJc=",
-        "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
+        "lastModified": 1797125402,
+        "narHash": "sha256-zthlNohAiYfM/EOSXtqqRsLdQXLPrEfDPJIWmUe1lFk=",
+        "rev": "93e159b2eb4521db5e8710e175eec9cbbe4043c5",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2421.93e159b2eb45/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
