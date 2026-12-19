@@ -7,10 +7,11 @@
       thumbfast
     ];
     config = {
+      border = "no"; # Optional, but recommended
+      gpu-api = "opengl";
+      osc = "no";
       save-position-on-quit = "yes";
       ytdl-format = "bestvideo+bestaudio";
-      osc = "no";
-      border = "no"; # Optional, but recommended
     };
   };
 

@@ -1,7 +1,7 @@
 {config, ...}: {
   programs.niri.settings = {
     prefer-no-csd = true;
-    screenshot-path = "~/Pictures/screenshots/%Y-%m-%dT%H:%M:%S%:z.png";
+    screenshot-path = "~/Pictures/Screenshots/screenshot_%Y-%m-%d_%H:%M:%S.png";
     hotkey-overlay.skip-at-startup = true;
 
     debug = {
