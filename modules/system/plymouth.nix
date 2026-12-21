@@ -12,7 +12,7 @@
         };
         nativeBuildInputs = with pkgs; [imagemagick];
         buildPhase = ''
-          magick $src -transparent white -resize 300x300 nix-plymouth-logo.png
+          magick $src -background none -resize 300x300 nix-plymouth-logo.png
         '';
         installPhase = ''
           install -Dm0644 nix-plymouth-logo.png $out
