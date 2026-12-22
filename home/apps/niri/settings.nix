@@ -1,11 +1,11 @@
-{config, ...}: {
+{ config, ... }: {
   programs.niri.settings = {
     prefer-no-csd = true;
     screenshot-path = "~/Pictures/Screenshots/screenshot_%Y-%m-%d_%H:%M:%S.png";
     hotkey-overlay.skip-at-startup = true;
 
     debug = {
-      honor-xdg-activation-with-invalid-serial = [];
+      honor-xdg-activation-with-invalid-serial = [ ];
     };
 
     overview = {
@@ -54,10 +54,22 @@
     };
 
     spawn-at-startup = [
-      {command = ["ghostty" "-e" "rmpc"];}
-      {command = ["ghostty" "-e" "btop"];}
-      {command = ["librewolf"];}
-      {command = ["zeditor"];}
+      {
+        command = [
+          "ghostty"
+          "-e"
+          "rmpc"
+        ];
+      }
+      {
+        command = [
+          "ghostty"
+          "-e"
+          "btop"
+        ];
+      }
+      { command = [ "librewolf" ]; }
+      { command = [ "zeditor" ]; }
     ];
 
     workspaces = {
@@ -81,16 +93,16 @@
       empty-workspace-above-first = true;
       background-color = "transparent";
       preset-column-widths = [
-        {proportion = 1.0;}
-        {proportion = 0.5;}
-        {proportion = 0.66667;}
-        {proportion = 0.33333;}
+        { proportion = 1.0; }
+        { proportion = 0.5; }
+        { proportion = 0.66667; }
+        { proportion = 0.33333; }
       ];
       default-column-width.proportion = 0.5;
       preset-window-heights = [
-        {proportion = 0.33333;}
-        {proportion = 0.5;}
-        {proportion = 1.0;}
+        { proportion = 0.33333; }
+        { proportion = 0.5; }
+        { proportion = 1.0; }
       ];
       border.width = 2;
       tab-indicator = {

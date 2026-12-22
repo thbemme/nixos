@@ -2,7 +2,8 @@
   inputs,
   vars,
   ...
-}: {
+}:
+{
   imports = [
     inputs.dux-shell.homeModules.dank-material-shell
     inputs.dux-shell.homeModules.niri
@@ -59,7 +60,7 @@
       radiusMode = "scale";
       fixedRadius = 0;
       powerMenuDefaultAction = "suspend";
-      dmsWindowsFloatingSeeded = ["niri"];
+      dmsWindowsFloatingSeeded = [ "niri" ];
       chipSurfaceNestedColor = "sch";
       widgetBackgroundColor = "sch";
       widgetColorMode = "default";

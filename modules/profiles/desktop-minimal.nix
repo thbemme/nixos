@@ -1,4 +1,4 @@
-{vars, ...}: {
+{ vars, ... }: {
   # Desktop (X11/Wayland keymap)
   services.xserver = {
     enable = true;
@@ -29,7 +29,7 @@
 
   # Networking
   networking.networkmanager.enable = true;
-  users.users.${vars.user}.extraGroups = ["networkmanager"];
+  users.users.${vars.user}.extraGroups = [ "networkmanager" ];
 
   # Bluetooth: enabled, but powered off at boot
   hardware.bluetooth = {

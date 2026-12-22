@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   home.packages = with pkgs; [
     rich-cli
     ouch
@@ -24,7 +24,10 @@
             desc = "Smart filter";
           }
           {
-            on = ["c" "m"];
+            on = [
+              "c"
+              "m"
+            ];
             run = "plugin chmod";
             desc = "Chmod on selected files";
           }
@@ -76,7 +79,7 @@
             desc = "Enter the child directory, or open the file";
           }
           {
-            on = ["C"];
+            on = [ "C" ];
             run = "plugin ouch zip";
             desc = "Compress with ouch";
           }

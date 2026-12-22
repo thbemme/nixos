@@ -3,7 +3,8 @@
   pkgs-unstable,
   vars,
   ...
-}: {
+}:
+{
   # Development and CLI tools
   environment.systemPackages =
     (with pkgs; [
@@ -55,7 +56,11 @@
       android-studio
     ]);
 
-  users.users.${vars.user}.extraGroups = ["kvm" "adbusers" "dialout"];
+  users.users.${vars.user}.extraGroups = [
+    "kvm"
+    "adbusers"
+    "dialout"
+  ];
 
   # Compressed swap in RAM
   zramSwap.memoryPercent = 100;

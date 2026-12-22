@@ -2,7 +2,8 @@
   pkgs,
   pkgs-unstable,
   ...
-}: {
+}:
+{
   environment.systemPackages =
     (with pkgs; [
       #citrix_workspace

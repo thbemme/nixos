@@ -2,7 +2,8 @@
   pkgs,
   vars,
   ...
-}: {
+}:
+{
   # Security auditing and penetration testing
   environment.systemPackages = with pkgs; [
     # Network discovery

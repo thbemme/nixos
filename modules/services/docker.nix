@@ -1,4 +1,4 @@
-{vars, ...}: {
+{ vars, ... }: {
   virtualisation.docker = {
     enable = true;
     rootless = {
@@ -8,5 +8,5 @@
     storageDriver = "btrfs";
   };
 
-  users.users.${vars.user}.extraGroups = ["docker"];
+  users.users.${vars.user}.extraGroups = [ "docker" ];
 }

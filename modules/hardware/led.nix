@@ -1,6 +1,8 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   color = "8a2be2";
-in {
+in
+{
   # Set G-512 keyboard backlight to BlueViolet
   services.udev = {
     extraRules = ''
@@ -11,9 +13,9 @@ in {
 
   systemd.services.rivalcfg = {
     description = "Configure SteelSeries Devices";
-    wantedBy = ["multi-user.target"];
-    wants = ["systemd-udev-settle.service"];
-    after = ["systemd-udev-settle.service"];
+    wantedBy = [ "multi-user.target" ];
+    wants = [ "systemd-udev-settle.service" ];
+    after = [ "systemd-udev-settle.service" ];
     serviceConfig = {
       Type = "oneshot";
     };

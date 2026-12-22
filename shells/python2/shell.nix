@@ -5,8 +5,8 @@ let
     ];
   };
 in
-  pkgs.mkShell {
-    nativeBuildInputs = with pkgs; [
-      python27
-    ];
-  }
+pkgs.mkShell {
+  nativeBuildInputs = with pkgs; [
+    python27
+  ];
+}

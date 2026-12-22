@@ -2,7 +2,8 @@
   pkgs,
   vars,
   ...
-}: {
+}:
+{
   # Desktop applications
   environment.systemPackages = with pkgs; [
     _64gram

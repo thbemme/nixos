@@ -2,13 +2,12 @@
   pkgs,
   useUnstable,
   ...
-}: let
-  kernelPackage =
-    if useUnstable
-    then pkgs.linuxPackages_testing
-    else pkgs.linuxPackages_latest;
-in {
-  imports = [./kernel-default.nix];
+}:
+let
+  kernelPackage = if useUnstable then pkgs.linuxPackages_testing else pkgs.linuxPackages_latest;
+in
+{
+  imports = [ ./kernel-default.nix ];
 
   # Bootloader
   boot = {

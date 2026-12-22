@@ -2,9 +2,11 @@
   pkgs,
   vars,
   ...
-}: let
-  myPackages = import ../../modules/profiles/packages.nix {inherit pkgs;};
-in {
+}:
+let
+  myPackages = import ../../modules/profiles/packages.nix { inherit pkgs; };
+in
+{
   imports = [
     ../apps/bat.nix
     ../apps/btop.nix

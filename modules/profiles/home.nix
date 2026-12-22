@@ -4,7 +4,8 @@
   gpuAcceleration,
   useUnstable,
   ...
-}: {
+}:
+{
   imports = [
     inputs.home-manager.nixosModules.home-manager
   ];
@@ -20,7 +21,6 @@
         ;
     };
 
-    users.${vars.user} =
-      import ../../home/profiles/nixos.nix;
+    users.${vars.user} = import ../../home/profiles/nixos.nix;
   };
 }

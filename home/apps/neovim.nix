@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   # Neovim configuration
   programs.neovim = {
     enable = true;

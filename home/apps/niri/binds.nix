@@ -1,6 +1,6 @@
-{config, ...}: let
-  inherit
-    (config.lib.niri.actions)
+{ config, ... }:
+let
+  inherit (config.lib.niri.actions)
     clear-dynamic-cast-target
     close-window
     consume-or-expel-window-left
@@ -38,7 +38,8 @@
     toggle-keyboard-shortcuts-inhibit
     toggle-overview
     ;
-in {
+in
+{
   programs.niri.settings.binds = with config.lib.niri.actions; {
     ### Launchers & apps
     "Mod+Return".action = spawn "ghostty";
@@ -170,8 +171,8 @@ in {
     "Mod+Ctrl+s".action = set-dynamic-cast-monitor;
     "Mod+Ctrl+Shift+s".action = clear-dynamic-cast-target;
 
-    "Print".action.screenshot = {};
-    "Mod+Print".action.screenshot-screen = {};
-    "Shift+Print".action.screenshot-window = {};
+    "Print".action.screenshot = { };
+    "Mod+Print".action.screenshot-screen = { };
+    "Shift+Print".action.screenshot-window = { };
   };
 }

@@ -4,7 +4,8 @@
   useUnstable,
   vars,
   ...
-}: {
+}:
+{
   # System utilities
   environment.systemPackages = with pkgs; [
     eza
@@ -45,7 +46,7 @@
   ];
 
   # Home Manager
-  imports = [inputs.home-manager.nixosModules.home-manager];
+  imports = [ inputs.home-manager.nixosModules.home-manager ];
   home-manager = {
     extraSpecialArgs = {
       inherit inputs vars useUnstable;
@@ -53,7 +54,6 @@
 
     backupFileExtension = "hm-back";
 
-    users.${vars.user} =
-      import ../../home/profiles/server.nix;
+    users.${vars.user} = import ../../home/profiles/server.nix;
   };
 }

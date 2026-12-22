@@ -1,4 +1,4 @@
-{lib, ...}: {
+{ lib, ... }: {
   # Define hibernation on lid switch or power key
   # Make sure to have swap>=RAM available
   services = {

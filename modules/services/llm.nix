@@ -2,27 +2,17 @@
   pkgs,
   gpuAcceleration,
   ...
-}: let
-  ollamaPkg =
-    if gpuAcceleration
-    then pkgs.ollama-rocm
-    else pkgs.ollama-cpu;
+}:
+let
+  ollamaPkg = if gpuAcceleration then pkgs.ollama-rocm else pkgs.ollama-cpu;
 
-  ollamaEnv =
-    if gpuAcceleration
-    then {HCC_AMDGPU_TARGET = "gfx1031";}
-    else {};
+  ollamaEnv = if gpuAcceleration then { HCC_AMDGPU_TARGET = "gfx1031"; } else { };
 
-  ollamaRocmGfx =
-    if gpuAcceleration
-    then "10.3.0"
-    else null;
+  ollamaRocmGfx = if gpuAcceleration then "10.3.0" else null;
 
-  webuiAuth =
-    if gpuAcceleration
-    then "True"
-    else "False";
-in {
+  webuiAuth = if gpuAcceleration then "True" else "False";
+in
+{
   # disabledModules = ["services/misc/ollama.nix" "services/misc/open-webui.nix"];
 
   # imports = [

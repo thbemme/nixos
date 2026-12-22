@@ -2,12 +2,16 @@
   pkgs,
   vars,
   ...
-}: {
+}:
+{
   # Nix
   nix.settings = {
-    experimental-features = ["nix-command" "flakes"];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     auto-optimise-store = true;
-    trusted-users = ["@wheel"];
+    trusted-users = [ "@wheel" ];
   };
 
   # Allow unfree packages
@@ -15,7 +19,7 @@
 
   # Packages
   environment = {
-    systemPackages = import ./packages.nix {inherit pkgs;};
+    systemPackages = import ./packages.nix { inherit pkgs; };
 
     variables = {
       EDITOR = "vim";
@@ -45,7 +49,7 @@
     description = vars.user;
     hashedPassword = vars.password;
     isNormalUser = true;
-    extraGroups = ["wheel"];
+    extraGroups = [ "wheel" ];
     shell = pkgs.fish;
   };
 

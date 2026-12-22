@@ -1,4 +1,5 @@
-{config, ...}: let
+{ config, ... }:
+let
   colors = config.lib.stylix.colors.withHashtag;
   radius = 4.0;
 
@@ -20,19 +21,45 @@
     "^steam_app_default"
   ];
 
-  mainApps = ["com.mitchellh.ghostty" "^librewolf$" "^org.ladybird.Ladybird$"];
-  gameApps = ["^steam$" "^com.heroicgameslauncher.hgl$" "^steam_app_" "^rusty-path-of-building-" "\\.exe$"];
-  devApps = ["^dev\\.zed\\.Zed$" "^Thonny$"];
-  commApps = ["^io.github.tdesktop_x64.TDesktop$" "^telegram-desktop$" "^wasistlos$" "^element$"];
-  officeApps = ["^libreoffice-" "^gimp" "^lyx$" "^scribus$" "^krita$" "^org.gnome.SimpleScan$"];
+  mainApps = [
+    "com.mitchellh.ghostty"
+    "^librewolf$"
+    "^org.ladybird.Ladybird$"
+  ];
+  gameApps = [
+    "^steam$"
+    "^com.heroicgameslauncher.hgl$"
+    "^steam_app_"
+    "^rusty-path-of-building-"
+    "\\.exe$"
+  ];
+  devApps = [
+    "^dev\\.zed\\.Zed$"
+    "^Thonny$"
+  ];
+  commApps = [
+    "^io.github.tdesktop_x64.TDesktop$"
+    "^telegram-desktop$"
+    "^wasistlos$"
+    "^element$"
+  ];
+  officeApps = [
+    "^libreoffice-"
+    "^gimp"
+    "^lyx$"
+    "^scribus$"
+    "^krita$"
+    "^org.gnome.SimpleScan$"
+  ];
 
   floatingTitles = [
-    {title = "^Open File";}
-    {title = "^Open Folder";}
-    {title = "^Rename \"";}
-    {title = "^File Operation Progress";}
+    { title = "^Open File"; }
+    { title = "^Open Folder"; }
+    { title = "^Rename \""; }
+    { title = "^File Operation Progress"; }
   ];
-in {
+in
+{
   programs.niri.settings.window-rules = [
     # Global decoration: rounded corners, blur, terminal opacity
     {
@@ -53,7 +80,7 @@ in {
 
     # Highlight dynamic-cast target
     {
-      matches = [{is-window-cast-target = true;}];
+      matches = [ { is-window-cast-target = true; } ];
       focus-ring = {
         enable = true;
         width = 2;
@@ -64,71 +91,70 @@ in {
 
     # Big apps: maximized, fully opaque (Remmina menu excluded via its own rule)
     {
-      matches = map (app-id: {inherit app-id;}) maximizedOpaqueApps;
-      excludes = [{title = "Remmina Remote Desktop Client";}];
+      matches = map (app-id: { inherit app-id; }) maximizedOpaqueApps;
+      excludes = [ { title = "Remmina Remote Desktop Client"; } ];
       open-maximized = true;
       opacity = 1.0;
     }
 
     # virt-manager windows, but not its main manager window
     {
-      matches = [{app-id = "^.virt-manager-wrapped$";}];
-      excludes = [{title = "^Virtual Machine Manager$";}];
+      matches = [ { app-id = "^.virt-manager-wrapped$"; } ];
+      excludes = [ { title = "^Virtual Machine Manager$"; } ];
       open-maximized = true;
       opacity = 1.0;
     }
 
     # Dev & messenger apps: maximized
     {
-      matches = map (app-id: {inherit app-id;}) (devApps ++ commApps);
+      matches = map (app-id: { inherit app-id; }) (devApps ++ commApps);
       open-maximized = true;
     }
 
     # Floating windows: Remmina menu, PiP, settings, small utilities, dialogs
     {
-      matches =
-        [
-          {
-            app-id = "^librewolf$";
-            title = "^(Picture-in-Picture|Library|About LibreWolf)$";
-          }
-          {
-            app-id = "^dev\\.zed\\.Zed$";
-            title = "Zed — Settings";
-          }
-          {
-            app-id = "^org.remmina.Remmina$";
-            title = "^Remmina Remote Desktop Client$";
-          }
-          {app-id = ".blueman-manager-wrapped";}
-          {app-id = "com.nextcloud.desktopclient.nextcloud";}
-          {app-id = "mpv";}
-          {app-id = "qalculate-gtk";}
-          {app-id = "dev.duxlabs.calendar";}
-        ]
-        ++ floatingTitles;
+      matches = [
+        {
+          app-id = "^librewolf$";
+          title = "^(Picture-in-Picture|Library|About LibreWolf)$";
+        }
+        {
+          app-id = "^dev\\.zed\\.Zed$";
+          title = "Zed — Settings";
+        }
+        {
+          app-id = "^org.remmina.Remmina$";
+          title = "^Remmina Remote Desktop Client$";
+        }
+        { app-id = ".blueman-manager-wrapped"; }
+        { app-id = "com.nextcloud.desktopclient.nextcloud"; }
+        { app-id = "mpv"; }
+        { app-id = "qalculate-gtk"; }
+        { app-id = "dev.duxlabs.calendar"; }
+      ]
+      ++ floatingTitles;
       open-floating = true;
     }
 
     ### Workspace assignment
     {
-      matches = map (app-id: {inherit app-id;}) mainApps;
+      matches = map (app-id: { inherit app-id; }) mainApps;
       open-on-workspace = "main";
     }
     {
-      matches = map (app-id: {inherit app-id;}) gameApps;
+      matches = map (app-id: { inherit app-id; }) gameApps;
       open-on-workspace = "gaming";
     }
     {
-      matches = map (app-id: {inherit app-id;}) devApps;
+      matches = map (app-id: { inherit app-id; }) devApps;
       open-on-workspace = "dev";
     }
     {
-      matches = map (app-id: {inherit app-id;}) commApps;
+      matches = map (app-id: { inherit app-id; }) commApps;
       open-on-workspace = "comm";
     }
     {
-      matches = map (app-id: {inherit app-id;}) officeApps;
+      matches = map (app-id: { inherit app-id; }) officeApps;
       open-on-workspace = "office";
     }
 

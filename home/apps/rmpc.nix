@@ -1,6 +1,8 @@
-_: let
+_:
+let
   musicDirectory = "~/Music";
-in {
+in
+{
   services.mpd-mpris.enable = true;
   services.mpd = {
     enable = true;

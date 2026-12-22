@@ -4,19 +4,21 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   hostname = config.networking.hostName;
   message = "NixOS on ${hostname}, btw!";
   boxLineTop = lib.concatStrings (lib.replicate (lib.stringLength message + 2) "_");
   boxLineBottom = lib.concatStrings (lib.replicate (lib.stringLength message + 2) "-");
-in {
-  networking.firewall.allowedTCPPorts = [22];
+in
+{
+  networking.firewall.allowedTCPPorts = [ 22 ];
 
   services.openssh = {
     enable = true;
     settings = {
       AllowAgentForwarding = false;
-      AllowUsers = [vars.user];
+      AllowUsers = [ vars.user ];
       Banner = toString (
         pkgs.writeText "ssh_banner" ''
            ${boxLineTop}
@@ -92,5 +94,5 @@ in {
     };
   };
 
-  users.users.${vars.user}.openssh.authorizedKeys.keys = [vars.publickey];
+  users.users.${vars.user}.openssh.authorizedKeys.keys = [ vars.publickey ];
 }

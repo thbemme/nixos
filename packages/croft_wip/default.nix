@@ -1,4 +1,6 @@
-{pkgs ? import <nixpkgs> {}}:
+{
+  pkgs ? import <nixpkgs> { },
+}:
 pkgs.rustPlatform.buildRustPackage rec {
   pname = "croft";
   version = "0.1.259";

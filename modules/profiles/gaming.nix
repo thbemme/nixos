@@ -3,7 +3,8 @@
   pkgs-unstable,
   vars,
   ...
-}: {
+}:
+{
   # Gaming applications and compatibility tools
   environment.systemPackages =
     (with pkgs; [
@@ -54,6 +55,5 @@
     "fs.file-max" = 524288;
   };
 
-  home-manager.users.${vars.user} =
-    import ../../home/profiles/gaming.nix;
+  home-manager.users.${vars.user} = import ../../home/profiles/gaming.nix;
 }

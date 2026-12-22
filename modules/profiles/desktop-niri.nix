@@ -3,7 +3,8 @@
   pkgs,
   vars,
   ...
-}: {
+}:
+{
   # Niri system requirements (compositor configured via home-manager)
   hardware.graphics.enable = true;
   security.polkit.enable = true;
@@ -12,7 +13,7 @@
   services.displayManager = {
     enable = true;
     generic.environment.XDG_CURRENT_DESKTOP = "X-NIXOS-SYSTEMD-AWARE";
-    sessionPackages = [config.home-manager.users.${vars.user}.programs.niri.package];
+    sessionPackages = [ config.home-manager.users.${vars.user}.programs.niri.package ];
     ly = {
       enable = true;
       settings = {
@@ -49,7 +50,10 @@
       xdg-desktop-portal-gtk
       xdg-desktop-portal-gnome
     ];
-    config.common.default = ["gtk" "gnome"];
+    config.common.default = [
+      "gtk"
+      "gnome"
+    ];
   };
 
   # QT theming + native Wayland for Electron/Ozone apps

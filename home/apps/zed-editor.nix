@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   home.packages = with pkgs; [
     package-version-server
   ];
@@ -100,11 +100,17 @@
 
       languages = {
         Nix = {
-          language_servers = ["nixd" "!nil"];
+          language_servers = [
+            "nixd"
+            "!nil"
+          ];
           formatter = {
             external = {
-              command = "${pkgs.alejandra}/bin/alejandra";
-              arguments = ["--quiet" "-"];
+              command = "${pkgs.nixfmt-rs}/bin/nixfmt";
+              arguments = [
+                "--quiet"
+                "-"
+              ];
             };
           };
         };

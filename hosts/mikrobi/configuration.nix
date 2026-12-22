@@ -3,9 +3,11 @@
   pkgs,
   vars,
   ...
-}: let
-  myPackages = import ../../modules/profiles/packages.nix {inherit pkgs;};
-in {
+}:
+let
+  myPackages = import ../../modules/profiles/packages.nix { inherit pkgs; };
+in
+{
   imports = [
     ../../modules/system/hosts.nix
   ];
@@ -30,7 +32,7 @@ in {
     experimental-features = nix-command flakes
   '';
   # Stop all running processes on exit (ssh-agent)
-  build.extraProotOptions = ["--kill-on-exit"];
+  build.extraProotOptions = [ "--kill-on-exit" ];
 
   # Set your time zone
   #time.timeZone = "Europe/Berlin";

@@ -2,7 +2,8 @@
   lib,
   modulesPath,
   ...
-}: {
+}:
+{
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
   ];
@@ -10,11 +11,17 @@
   # Boot configuration
   boot = {
     initrd = {
-      availableKernelModules = ["ahci" "xhci_pci" "virtio_pci" "sr_mod" "virtio_blk"];
-      kernelModules = [];
+      availableKernelModules = [
+        "ahci"
+        "xhci_pci"
+        "virtio_pci"
+        "sr_mod"
+        "virtio_blk"
+      ];
+      kernelModules = [ ];
     };
-    kernelModules = ["kvm-amd"];
-    extraModulePackages = [];
+    kernelModules = [ "kvm-amd" ];
+    extraModulePackages = [ ];
     kernelParams = [
       "console=tty1"
       "console=ttyS0,115200"
@@ -26,26 +33,38 @@
     "/" = {
       label = "rootfs";
       fsType = "btrfs";
-      options = ["subvol=root" "compress=zstd"];
+      options = [
+        "subvol=root"
+        "compress=zstd"
+      ];
     };
     "/home" = {
       label = "rootfs";
       fsType = "btrfs";
-      options = ["subvol=home" "compress=zstd"];
+      options = [
+        "subvol=home"
+        "compress=zstd"
+      ];
     };
     "/nix" = {
       label = "rootfs";
       fsType = "btrfs";
-      options = ["subvol=nix" "compress=zstd"];
+      options = [
+        "subvol=nix"
+        "compress=zstd"
+      ];
     };
     "/boot" = {
       label = "boot";
       fsType = "vfat";
-      options = ["fmask=0022" "dmask=0022"];
+      options = [
+        "fmask=0022"
+        "dmask=0022"
+      ];
     };
   };
 
-  swapDevices = [];
+  swapDevices = [ ];
 
   # Networking
   networking.useDHCP = lib.mkDefault true;

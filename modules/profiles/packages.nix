@@ -1,5 +1,6 @@
-{pkgs}:
-with pkgs; [
+{ pkgs }:
+with pkgs;
+[
   # core system
   coreutils
   findutils
@@ -48,7 +49,7 @@ with pkgs; [
   grc
 
   # formatters and linters
-  alejandra # nix
   deadnix # nix
+  nixfmt-rs # nix
   statix # nix
 ]

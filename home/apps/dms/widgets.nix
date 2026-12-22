@@ -3,10 +3,16 @@
   inputs,
   lib,
   ...
-}: let
+}:
+let
   # Small toggle widget: {id, row, col, w}
   toggle = id: row: col: w: {
-    inherit id row col w;
+    inherit
+      id
+      row
+      col
+      w
+      ;
     enabled = true;
     h = 1;
   };
@@ -26,13 +32,23 @@
   };
 
   weatherWidget = id: row: col: w: {
-    inherit id row col w;
+    inherit
+      id
+      row
+      col
+      w
+      ;
     h = 2;
     tone = "";
   };
-  weatherGraphic = id: row: col: w: (weatherWidget id row col w) // {graphics = true;};
-  weatherChart = id: row: col: w: (weatherWidget id row col w) // {forecast = "chart";};
-in {
+  weatherGraphic =
+    id: row: col: w:
+    (weatherWidget id row col w) // { graphics = true; };
+  weatherChart =
+    id: row: col: w:
+    (weatherWidget id row col w) // { forecast = "chart"; };
+in
+{
   imports = [
     inputs.dux-plugin-registry.nixosModules.default
   ];
@@ -59,7 +75,7 @@ in {
           id = "greeter_session";
           widgetType = "greeterSession";
           config = {
-            displayPreferences = ["all"];
+            displayPreferences = [ "all" ];
             syncPositionAcrossScreens = true;
           };
         }
@@ -144,7 +160,7 @@ in {
         name = "Main Bar";
         position = 0;
         innerPadding = 0;
-        screenPreferences = ["all"];
+        screenPreferences = [ "all" ];
         showOnLastDisplay = true;
 
         centerWidgets = [
@@ -173,34 +189,33 @@ in {
           }
         ];
 
-        rightWidgets =
-          [
-            "catWidget"
-            "privacyIndicator"
-            "weather"
-            {
-              id = "systemTray";
-              trayUseInlineExpansion = true;
-            }
-            {
-              id = "cpuTemp";
-              minimumWidth = true;
-            }
-          ]
-          ++ lib.optionals gpuAcceleration [
-            {
-              id = "gpuTemp";
-              selectedGpuIndex = 0;
-              pciId = "1002:73df";
-            }
-          ]
-          ++ [
-            "clipboard"
-            "battery"
-            "controlCenterButton"
-            "clock"
-            "powerMenuButton"
-          ];
+        rightWidgets = [
+          "catWidget"
+          "privacyIndicator"
+          "weather"
+          {
+            id = "systemTray";
+            trayUseInlineExpansion = true;
+          }
+          {
+            id = "cpuTemp";
+            minimumWidth = true;
+          }
+        ]
+        ++ lib.optionals gpuAcceleration [
+          {
+            id = "gpuTemp";
+            selectedGpuIndex = 0;
+            pciId = "1002:73df";
+          }
+        ]
+        ++ [
+          "clipboard"
+          "battery"
+          "controlCenterButton"
+          "clock"
+          "powerMenuButton"
+        ];
       }
     ];
   };

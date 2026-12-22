@@ -2,7 +2,8 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   programs.fish = {
     shellInit = "ssh-add -L > /dev/null || ssh-add";
     shellAliases = {

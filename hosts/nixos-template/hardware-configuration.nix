@@ -2,7 +2,8 @@
   lib,
   modulesPath,
   ...
-}: {
+}:
+{
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
   ];
@@ -17,9 +18,9 @@
         "sr_mod"
         "virtio_blk"
       ];
-      kernelModules = [];
+      kernelModules = [ ];
     };
-    extraModulePackages = [];
+    extraModulePackages = [ ];
     kernelParams = [
       "console=tty1"
       "console=ttyS0,115200" # Serial console for debugging
@@ -31,22 +32,31 @@
     "/" = {
       label = "rootfs";
       fsType = "btrfs";
-      options = ["subvol=root" "compress=zstd"];
+      options = [
+        "subvol=root"
+        "compress=zstd"
+      ];
     };
     "/home" = {
       label = "rootfs";
       fsType = "btrfs";
-      options = ["subvol=home" "compress=zstd"];
+      options = [
+        "subvol=home"
+        "compress=zstd"
+      ];
     };
     "/nix" = {
       label = "rootfs";
       fsType = "btrfs";
-      options = ["subvol=nix" "compress=zstd"];
+      options = [
+        "subvol=nix"
+        "compress=zstd"
+      ];
     };
   };
 
   # No swap devices (adjust if needed)
-  swapDevices = [];
+  swapDevices = [ ];
 
   # Networking (DHCP enabled by default)
   networking.useDHCP = lib.mkDefault true;

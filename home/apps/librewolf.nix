@@ -49,13 +49,13 @@ _: {
                       "value" = "{searchTerms}";
                     }
                   ];
-                  "rels" = ["results"];
+                  "rels" = [ "results" ];
                   "template" = "https://searx.kbnetcloud.de/search";
                   "method" = "POST";
                 }
                 {
-                  "params" = [];
-                  "rels" = ["suggestions"];
+                  "params" = [ ];
+                  "rels" = [ "suggestions" ];
                   "template" = "https://searx.kbnetcloud.de/autocompleter?q={searchTerms}";
                   "type" = "application/x-suggestions+json";
                   "method" = "POST";
@@ -63,16 +63,16 @@ _: {
               ];
             };
             "Nixcode" = {
-              urls = [{template = "https://github.com/search?q=lang%3ANix+{searchTerms}&type=code";}];
-              definedAliases = ["nixcode"];
+              urls = [ { template = "https://github.com/search?q=lang%3ANix+{searchTerms}&type=code"; } ];
+              definedAliases = [ "nixcode" ];
             };
             "PR-tracker" = {
-              urls = [{template = "https://nixpk.gs/pr-tracker.html?pr={searchTerms}";}];
-              definedAliases = ["pr"];
+              urls = [ { template = "https://nixpk.gs/pr-tracker.html?pr={searchTerms}"; } ];
+              definedAliases = [ "pr" ];
             };
             "DuckDuckGo NoAI" = {
-              urls = [{template = "https://noai.duckduckgo.com/?q={searchTerms}";}];
-              definedAliases = ["ddg"];
+              urls = [ { template = "https://noai.duckduckgo.com/?q={searchTerms}"; } ];
+              definedAliases = [ "ddg" ];
             };
             "NixOS Packages" = {
               urls = [
@@ -90,7 +90,7 @@ _: {
                   ];
                 }
               ];
-              definedAliases = ["nix"];
+              definedAliases = [ "nix" ];
             };
           };
         };

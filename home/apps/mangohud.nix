@@ -1,4 +1,4 @@
-{lib, ...}: {
+{ lib, ... }: {
   stylix.targets.mangohud.enable = lib.mkDefault false;
 
   programs.mangohud = {

@@ -30,10 +30,10 @@ _: {
 
   networking.hostName = "puffy"; # Define your hostname.
 
-  services.xserver.videoDrivers = ["amdgpu"];
+  services.xserver.videoDrivers = [ "amdgpu" ];
 
   # Enable nct6775 module for sensor readings
-  boot.kernelModules = ["nct6775"];
+  boot.kernelModules = [ "nct6775" ];
 
   # Enable firmware service
   services.fwupd.enable = true;

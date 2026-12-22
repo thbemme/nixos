@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
@@ -22,15 +22,15 @@
   systemd.user.services.spice-vdagent-client = {
     enable = true;
     description = "spice-vdagent client";
-    wantedBy = ["graphical-session.target"];
+    wantedBy = [ "graphical-session.target" ];
     serviceConfig = {
       ExecStart = "${pkgs.spice-vdagent}/bin/spice-vdagent -x";
       Restart = "always";
       RestartSec = "5";
     };
     unitConfig = {
-      After = ["graphical-session-pre.target"];
-      PartOf = ["graphical-session.target"];
+      After = [ "graphical-session-pre.target" ];
+      PartOf = [ "graphical-session.target" ];
     };
   };
   networking.hostName = "vm"; # Define your hostname.

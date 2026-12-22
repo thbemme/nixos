@@ -2,7 +2,8 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   programs.fish = {
     shellAliases = {
       r = "${lib.getExe pkgs.nh} os switch --ask $argv";
