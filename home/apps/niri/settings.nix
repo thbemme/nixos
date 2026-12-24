@@ -38,7 +38,10 @@
         natural-scroll = true;
         accel-profile = "flat";
       };
-      mouse.accel-profile = "flat";
+      mouse = {
+        accel-profile = "flat";
+        scroll-factor = 2;
+      };
       power-key-handling.enable = false;
     };
 

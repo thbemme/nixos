@@ -48,8 +48,7 @@ with pkgs;
   # colorizers
   grc
 
-  # formatters and linters
-  deadnix # nix
-  nixfmt-rs # nix
-  statix # nix
+  # nix
+  dix
+
 ]

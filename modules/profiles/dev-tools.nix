@@ -51,6 +51,11 @@
       unzip
       util-linux
       zip
+
+      # formatters and linters
+      deadnix # nix
+      nixfmt-rs # nix
+      statix # nix
     ])
     ++ (with pkgs-unstable; [
       android-studio
