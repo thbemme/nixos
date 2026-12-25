@@ -6,8 +6,14 @@
 }:
 {
   nix.settings = {
-    extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
-    extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
+    extra-substituters = [
+      "https://nix-cache.duxlabs.dev"
+      "https://niri-epireyn.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
+      "niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA="
+    ];
   };
 
   # Niri system requirements (compositor configured via home-manager)
