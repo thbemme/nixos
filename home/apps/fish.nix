@@ -100,7 +100,8 @@
         ls = "${lib.getExe pkgs.eza} -F --icons --git --group-directories-first";
         mkdir = "mkdir -p";
         ngit = "${lib.getExe pkgs.git} -C ~/git/nixos";
-        p = "${lib.getExe pkgs.nixfmt-rs} -q ~/git/nixos/;${lib.getExe pkgs.git} -C ~/git/nixos/ diff;read -lP 'Continue?' && ${lib.getExe pkgs.git} -C ~/git/nixos/ add .&&${lib.getExe pkgs.git} -C ~/git/nixos/ commit -m 'Update Flake'&&git -C ~/git/nixos/ commit --amend&&${lib.getExe pkgs.git} -C ~/git/nixos/ push";
+        pc = "${lib.getExe pkgs.deadnix} -e ~/git/nixos/;${lib.getExe pkgs.statix} fix ~/git/nixos/;${lib.getExe pkgs.nixfmt-rs} ~/git/nixos/";
+        p = "pc;${lib.getExe pkgs.git} -C ~/git/nixos/ diff;read -lP 'Continue?' && ${lib.getExe pkgs.git} -C ~/git/nixos/ add .&&${lib.getExe pkgs.git} -C ~/git/nixos/ commit -m 'Update Flake'&&git -C ~/git/nixos/ commit --amend&&${lib.getExe pkgs.git} -C ~/git/nixos/ push";
         pu = "${lib.getExe pkgs.git} -C ~/git/nixos/ pull";
         pw = "${lib.getExe pkgs.openssl} rand -base64 30";
         sudo = "sudo -E";

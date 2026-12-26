@@ -1,18 +1,20 @@
 { vars, ... }: {
   # Desktop (X11/Wayland keymap)
-  services.xserver = {
-    enable = true;
-    xkb = {
-      layout = "de";
-      variant = "nodeadkeys";
+  services = {
+    xserver = {
+      enable = true;
+      xkb = {
+        layout = "de";
+        variant = "nodeadkeys";
+      };
     };
+
+    # Automatic timezone
+    automatic-timezoned.enable = true;
+
+    # Sound: PipeWire
+    pulseaudio.enable = false;
   };
-
-  # Automatic timezone
-  services.automatic-timezoned.enable = true;
-
-  # Sound: PipeWire
-  services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
