@@ -52,7 +52,7 @@
         "udiskie"
       ];
       inherit (vars) weatherLocation weatherCoordinates;
-      configVersion = 7;
+      configVersion = 8;
     };
 
     settings = {
@@ -101,7 +101,16 @@
         dms_settings_search.allowWithoutTrigger = false;
       };
 
-      configVersion = 42;
+      # Disable dock
+      dockConfigs = [
+        {
+          id = "dock";
+          name = "Dock";
+          enabled = false;
+          screenPreferences = [ "all" ];
+        }
+      ];
+      configVersion = 55;
     };
   };
 }

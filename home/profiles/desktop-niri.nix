@@ -28,7 +28,6 @@
     NIXOS_OZONE_WL = "1";
     OZONE_PLATFORM = "wayland";
     QT_QPA_PLATFORM = "wayland";
-    QT_QPA_PLATFORMTHEME = "qt5ct";
     QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
     SDL_VIDEODRIVER = "wayland";
     XDG_CURRENT_DESKTOP = "niri";

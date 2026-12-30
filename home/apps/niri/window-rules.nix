@@ -39,8 +39,8 @@ let
   ];
   commApps = [
     "^io.github.tdesktop_x64.TDesktop$"
+    "^io.github.tobagin.karere$"
     "^telegram-desktop$"
-    "^wasistlos$"
     "^element$"
   ];
   officeApps = [
