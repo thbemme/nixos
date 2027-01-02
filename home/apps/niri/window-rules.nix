@@ -33,8 +33,13 @@ let
     "^rusty-path-of-building-"
     "\\.exe$"
   ];
+  gameLaunchers = [
+    "^Battle.net$"
+    "^Rockstar Games Launcher$"
+  ];
   devApps = [
     "^dev\\.zed\\.Zed$"
+    "^jetbrains-studio$"
     "^Thonny$"
   ];
   commApps = [
@@ -92,7 +97,10 @@ in
     # Big apps: maximized, fully opaque (Remmina menu excluded via its own rule)
     {
       matches = map (app-id: { inherit app-id; }) maximizedOpaqueApps;
-      excludes = [ { title = "Remmina Remote Desktop Client"; } ];
+      excludes = [
+        { title = "Remmina Remote Desktop Client"; }
+      ]
+      ++ map (title: { inherit title; }) gameLaunchers;
       open-maximized = true;
       opacity = 1.0;
     }
@@ -144,6 +152,7 @@ in
     {
       matches = map (app-id: { inherit app-id; }) gameApps;
       open-on-workspace = "gaming";
+      variable-refresh-rate = true;
     }
     {
       matches = map (app-id: { inherit app-id; }) devApps;
